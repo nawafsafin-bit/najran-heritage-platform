@@ -18,6 +18,7 @@
     <nav class="nav" id="nav">
       <a href="#search">ابحث في الموسوعة</a>
       <a href="#tribes">قبائل نجران</a>
+      <a href="#people">شخصيات نجران</a>
       <a href="#articles">مقال اليوم</a>
       <a href="#podcast">بودكاست</a>
       <a href="#heritage">التراث</a>
@@ -340,6 +341,50 @@
         <li><b>قصة من مجلس المكارمة</b><span>تُروى قريباً بصوت أهلها — <a href="#community">شارك قصتك</a></span></li>
         <li><b>حكاية من مجالس الوادي</b><span>تُروى قريباً بصوت أهلها — <a href="#community">شارك قصتك</a></span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<!-- PERSONALITIES -->
+<section class="section people" id="people">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">شخصيات نجران</span>
+      <h2>أهم الشخصيات النجرانية — من التاريخ القديم إلى اليوم</h2>
+      <p>نجران أهلها قبل حجارتها. في هذه الصفحة أسماء من صنعوا تاريخ الوادي: حكماء وشعراء وفرسان ورياضيون، من القرن السادس الميلادي إلى يومنا هذا. كل اسم هنا موثَّق من مصدر معروف، وكل اسم يُضاف بعد مراجعة فريق التحرير وموافقة أهله ومجتمعه — لأن المكان هنا شرف، لا يُمنح لأي اسم.</p>
+    </div>
+    <div class="criteria">
+      <h3>معايير الإضافة إلى هذه الصفحة</h3>
+      <ol>
+        <li>أن يكون الشخص من نجران، أو أن يكون قد خدم نجران وأهلها خدمة يعرفها الناس.</li>
+        <li>أن يكون له إسهام موثَّق: علم أو شعر أو قيادة أو رياضة أو عمل خير أو حرفة — بشهادة مصادر أو أهل المكان.</li>
+        <li>أن تُكتب الصفحة بموافقة عائلته ومجتمعه، وبما يرضيهم — ولا ننشر عن أحد شيئاً دون رضاه.</li>
+      </ol>
+      <p class="muted">الترشيح لا يعني القبول التلقائي: فريق التحرير يراجع كل ترشيح مع أهل الشخصية قبل النشر، والأسماء المنشورة تحمل شارة «موثَّقة»، والترشيحات بانتظار المراجعة تحمل شارة «بانتظار التوثيق».</p>
+    </div>
+    <div id="peopleList"></div>
+    <div class="submit-card" id="nomCard">
+      <h3>رشّح شخصية نجرانية لتكون في هذه الصفحة</h3>
+      <p class="muted">تعرف شخصية من نجران تستحق أن يُروى اسمها؟ رشّحها هنا. الترشيح يُحفظ ويُراجَع مع فريق التحرير وعائلة الشخصية ومجتمعها، ونخبرك حين تُقبل.</p>
+      <form id="nomForm">
+        <label>اسم الشخصية المرشحة <input required id="nomName" placeholder="مثال: فلان بن فلان"></label>
+        <label>العصر / الفئة
+          <select required id="nomEra">
+            <option value="ancient">من التاريخ القديم</option>
+            <option value="scholars">العلماء والمشايخ</option>
+            <option value="poets">الشعراء والأدباء</option>
+            <option value="leaders">رواد وقادة</option>
+            <option value="modern">شخصيات معاصرة</option>
+          </select>
+        </label>
+        <label>لماذا تستحق مكاناً هنا؟ <textarea required id="nomWhy" rows="3" placeholder="اكتب إسهامها وما يعرفه الناس عنها…"></textarea></label>
+        <label>اسمك (المرشِّح) <input required id="nomBy" placeholder="مثال: أبو سالم"></label>
+        <label>وسيلة تواصل (اختياري) <input id="nomContact" type="text" placeholder="جوال أو بريد — لننبئك بنتيجة الترشيح"></label>
+        <button class="btn btn-primary" type="submit">أرسل الترشيح</button>
+      </form>
+      <p class="form-msg" id="nomMsg"></p>
+      <div id="nomList"></div>
     </div>
   </div>
 </section>
