@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة نجران — الموسوعة النجرانية | تراث نجران، لهجة، شعر، جولات</title>
+<meta name="description" content="منصة نجران — الموسوعة النجرانية: محرك بحث ذكي بالمحتوى النجراني، مقالات يومية، بودكاست، موسوعة تراث، قاموس لهجة نجران، مجلة أطفال، ديوان شعري، مهرجانات وجولات سياحية. نموذج أولي (MVP).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏜️</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="#top">🏜️ منصة <b>نجران</b><span class="brand-sub">الموسوعة النجرانية • Najran Heritage</span></a>
+    <nav class="nav" id="nav">
+      <a href="#search">بحث ذكي</a>
+      <a href="#articles">مقال اليوم</a>
+      <a href="#podcast">بودكاست</a>
+      <a href="#heritage">التراث</a>
+      <a href="#dialect">اللهجة</a>
+      <a href="#kids">الأطفال</a>
+      <a href="#poetry">الديوان</a>
+      <a href="#festivals">المهرجانات</a>
+      <a href="#tours">الجولات</a>
+      <a href="#shop">المتجر</a>
+      <a href="#invest">للمستثمرين</a>
+    </nav>
+    <div class="top-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="سلة التسوق">🛒 <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container hero-in">
+    <span class="pill">🇸🇦 نجران • جنوب المملكة العربية السعودية — حيّاكم الله في الوادي</span>
+    <h1>منصة نجران<br><span class="hero-enc">الموسوعة النجرانية</span></h1>
+    <p class="hero-sub">أهلاً وسهلاً بك في نجران: قصور من طين، ونخيل على ضفاف الوادي، ومجالس عامرة بالسوالف والشعر. هنا محرك بحث ذكي بالمحتوى النجراني، ومقالات يومية، وبودكاست، وموسوعة تراث، ولهجة نجرانية بالصوت، ومجلة للأطفال، وديوان شعري، ومهرجانات وجولات سياحية — تراثٌ حيّ يُروى كل يوم.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#search">🔍 جرّب البحث الذكي</a>
+      <a class="btn btn-ghost" href="#tours">🧭 اكتشف جولات نجران</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>+120</b><span>مقالة وقصة تراثية</span></div>
+      <div><b>+300</b><span>كلمة من لهجة نجران</span></div>
+      <div><b>12</b><span>حلقة بودكاست</span></div>
+      <div><b>8</b><span>معالم ومواقع أثرية</span></div>
+    </div>
+    <p class="demo-note">⚠️ نموذج أولي تجريبي (MVP) — كل المحتوى هنا محتوى توضيحي لأغراض العرض، وليس محتوى موثّقاً رسمياً.</p>
+  </div>
+</section>
+
+<!-- JOURNEY STRIP: جولة في نجران -->
+<section class="journey" aria-label="جولة في نجران">
+  <div class="container">
+    <p class="journey-title">🧭 جولة في نجران — امشِ معنا خطوة خطوة</p>
+    <ol class="journey-strip">
+      <li><a href="#heritage"><b>١</b><span>قصر الإمارة</span><small>عمارة الطين</small></a></li>
+      <li><a href="#landmarks"><b>٢</b><span>الأخدود</span><small>قرية أثرية</small></a></li>
+      <li><a href="#tours"><b>٣</b><span>وادي نجران</span><small>النخيل والسد</small></a></li>
+      <li><a href="#dialect"><b>٤</b><span>مجالس الوادي</span><small>اللهجة والسوالف</small></a></li>
+      <li><a href="#poetry"><b>٥</b><span>ديوان الشعر</span><small>شعر نجران</small></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- AI SEARCH -->
+<section class="section" id="search">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🤖 محرك بحث نجران الذكي</span>
+      <h2>اسأل عن نجران… وستجد الجواب</h2>
+      <p>نسخة تجريبية من محرك البحث: تبحث في فهرس محلي من مقالات نجران ومعالمها ولهجتها وشعرها ومهرجاناتها، وتعرض النتائج مع مصدرها ووسومها. في النسخة الكاملة يتصل المحرك بنماذج ذكاء اصطناعي ومصادر موثوقة.</p>
+    </div>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="مثال: الأخدود، قصر الإمارة، المرقوق، كلمة «أبشر»…" aria-label="ابحث في منصة نجران">
+      <button class="btn btn-primary" id="searchBtn">بحث</button>
+    </div>
+    <div class="chips" id="searchChips"></div>
+    <div class="search-meta" id="searchMeta">جرّب كلمة من الاقتراحات أعلاه، أو اكتب أي كلمة عن نجران.</div>
+    <div class="results" id="searchResults"></div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="section alt" id="articles">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">📰 مقالات يومية</span>
+      <h2>مقال اليوم</h2>
+    </div>
+    <article class="featured-article">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg" alt="قصر الإمارة التاريخي في نجران" loading="lazy" onerror="this.style.display='none'">
+      <div class="featured-body">
+        <span class="tag">عمارة تراثية</span>
+        <h3>قصر الإمارة في نجران: طينٌ يحكي قرناً من التاريخ</h3>
+        <p class="muted">بقلم فريق التحرير • 8 ديسمبر 2026 • 6 دقائق قراءة</p>
+        <p>في قلب نجران يقف قصر الإمارة شاهداً على عمارة الطين النجرانية؛ جدران سميكة تحفظ برودة الصيف ودفء الشتاء، ونوافذ خشبية مزيّنة، وأبراج تراقب الوادي منذ عقود. في هذا المقال نتجوّل بين أروقة القصر ونقرأ حكاية بنائه وأهله…</p>
+        <button class="btn btn-outline" onclick="openArticle(0)">اقرأ المقال كاملاً</button>
+      </div>
+    </article>
+    <div class="cards-3" id="articleList"></div>
+    <div class="article-reader" id="articleReader" hidden>
+      <button class="close-x" onclick="closeArticle()">✕ إغلاق</button>
+      <h3 id="readerTitle"></h3>
+      <div id="readerBody"></div>
+    </div>
+    <div class="newsletter">
+      <div>
+        <h3>📬 البريد اليومي من نجران</h3>
+        <p>مقالة واحدة كل صباح في بريدك: تراث، لهجة، قصة، أو قصيدة. بلا إزعاج، ويمكنك إلغاء الاشتراك في أي وقت.</p>
+      </div>
+      <form id="newsletterForm" class="news-form">
+        <input type="email" id="newsEmail" placeholder="بريدك الإلكتروني" required>
+        <button class="btn btn-primary" type="submit">اشترك مجاناً</button>
+      </form>
+      <p class="form-msg" id="newsMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="section" id="podcast">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🎙️ بودكاست نجراني</span>
+      <h2>بودكاست «سوالف نجران»</h2>
+      <p>حكايات من الوادي: كبار السن يروون، والشباب يسألون. استمع لملخص الحلقة بصوت عربي (قراءة آلية تجريبية) أو اقرأ أبرز ما جاء فيها.</p>
+    </div>
+    <div class="cards-3" id="podcastList"></div>
+  </div>
+</section>
+
+<!-- HERITAGE -->
+<section class="section alt" id="heritage">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🏛️ الموسوعة النجرانية</span>
+      <h2>الموسوعة النجرانية: من الطين إلى المائدة</h2>
+      <p>عمارة، لبس، أكل، وحِرف — بطاقات موثقة بالصور، تتوسع في النسخة الكاملة إلى مئات المداخل مع خرائط ومقاطع صوتية.</p>
+    </div>
+    <div class="filter-row" id="heritageFilters">
+      <button class="chip-btn active" data-f="all">الكل</button>
+      <button class="chip-btn" data-f="عمارة">عمارة</button>
+      <button class="chip-btn" data-f="لبس">لبس</button>
+      <button class="chip-btn" data-f="أكل">أكل</button>
+      <button class="chip-btn" data-f="حرف">حِرف</button>
+    </div>
+    <div class="cards-3" id="heritageList"></div>
+  </div>
+</section>
+
+<!-- DIALECT -->
+<section class="section" id="dialect">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🗣️ لهجة نجران + صوتيات</span>
+      <h2>قاموس اللهجة النجرانية</h2>
+      <p>كلمات من لهجة نجران بمعناها بالفصحى، مع زر استماع ينطقها بصوت عربي. الكلمات هنا أمثلة توضيحية شائعة في جنوب المملكة.</p>
+    </div>
+    <div class="search-box small">
+      <input type="search" id="dialectFilter" placeholder="ابحث عن كلمة نجرانية…">
+    </div>
+    <div class="dialect-grid" id="dialectList"></div>
+    <div class="quiz-card">
+      <h3>🎯 اختبر نفسك: كم كلمة نجرانية تعرف؟</h3>
+      <p class="muted">خمسة أسئلة سريعة — اختر المعنى الصحيح لكل كلمة.</p>
+      <div id="quizBox"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-primary" id="quizStart">ابدأ الاختبار</button>
+        <span class="quiz-score" id="quizScore"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIDS -->
+<section class="section alt kids" id="kids">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🧒 مجلة أطفال نجران</span>
+      <h2>«نجران الصغيرة» — مجلة تعرّف أطفالنا بنجران</h2>
+      <p>قصة تفاعلية ولعبة أسئلة ممتعة للأطفال من عمر 6 إلى 12 سنة.</p>
+    </div>
+    <div class="kids-grid">
+      <div class="story-card">
+        <h3>📖 قصة: سعيد وقصر الطين</h3>
+        <div class="story-pages" id="storyPages"></div>
+        <div class="story-nav">
+          <button class="btn btn-outline" id="storyPrev">→ السابق</button>
+          <span id="storyCounter"></span>
+          <button class="btn btn-primary" id="storyNext">التالي ←</button>
+        </div>
+        <button class="btn btn-ghost" id="storyListen">🔊 اقرأ لي القصة</button>
+      </div>
+      <div class="quiz-card kids-quiz">
+        <h3>🎲 لعبة: من يعرف نجران أكثر؟</h3>
+        <p class="muted">أجب عن الأسئلة واجمع النجوم ⭐</p>
+        <div id="kidsQuizBox"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary" id="kidsQuizStart">العب الآن</button>
+          <span class="quiz-score" id="kidsQuizScore"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POETRY -->
+<section class="section" id="poetry">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">✒️ ديوان نجران الشعري</span>
+      <h2>من شعر الوادي</h2>
+      <p>أبيات على الطريقة النجرانية — <b>نصوص عيّنة أصلية كُتبت لهذا النموذج</b>، مستوحاة من تراث نجران، وليست منسوبة لأي شاعر بعينه. في النسخة الكاملة يُبنى الديوان بالتوثيق وأسماء الشعراء وأصحاب الحقوق.</p>
+    </div>
+    <div class="poem-tabs" id="poemTabs"></div>
+    <div class="poem-card" id="poemCard"></div>
+  </div>
+</section>
+
+<!-- FESTIVALS -->
+<section class="section alt" id="festivals">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🎉 مهرجانات واحتفالات نجران</span>
+      <h2>روزنامة نجران</h2>
+      <p>مواعيد تقريبية توضيحية للمهرجانات والمناسبات — تُحدَّث المواعيد الرسمية كل موسم في النسخة الكاملة.</p>
+    </div>
+    <div class="countdown-card">
+      <span>⏳ العد التنازلي للحدث القادم</span>
+      <h3 id="nextEventName">—</h3>
+      <div class="countdown" id="countdown">
+        <div><b id="cdD">–</b><span>يوم</span></div>
+        <div><b id="cdH">–</b><span>ساعة</span></div>
+        <div><b id="cdM">–</b><span>دقيقة</span></div>
+        <div><b id="cdS">–</b><span>ثانية</span></div>
+      </div>
+    </div>
+    <div class="cards-3" id="festivalList"></div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section class="section" id="tours">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🧭 تجربة نجران — جولات سياحية</span>
+      <h2>عِش نجران، لا تقرأ عنها فقط</h2>
+      <p>جولات بمرشدين محليين. الحجز هنا تجريبي ويُحفظ على جهازك فقط — لا يتم خصم أي مبلغ ولا إرسال أي بيانات.</p>
+    </div>
+    <div class="cards-3" id="tourList"></div>
+    <div class="booking-card" id="bookingCard" hidden>
+      <button class="close-x" onclick="closeBooking()">✕ إغلاق</button>
+      <h3 id="bookingTitle">احجز جولتك</h3>
+      <form id="bookingForm">
+        <label>الاسم الكامل <input required id="bkName" placeholder="مثال: محمد العتيبي"></label>
+        <label>الجوال <input required id="bkPhone" type="tel" placeholder="05xxxxxxxx"></label>
+        <label>التاريخ <input required id="bkDate" type="date"></label>
+        <label>عدد الضيوف
+          <select id="bkGuests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
+        </label>
+        <button class="btn btn-primary" type="submit">تأكيد الحجز (تجريبي)</button>
+      </form>
+      <p class="form-msg" id="bkMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- LANDMARKS -->
+<section class="section alt" id="landmarks">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🗺️ خريطة ومعالم نجران</span>
+      <h2>أين تذهب في نجران؟</h2>
+      <p>أبرز المواقع — اضغط على أي معلم لعرض تفاصيله وموقعه التقريبي. خريطة تفاعلية كاملة تأتي في النسخة القادمة.</p>
+    </div>
+    <div class="map-wrap">
+      <img class="map-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Najran_in_Saudi_Arabia.svg/1280px-Najran_in_Saudi_Arabia.svg.png" alt="موقع منطقة نجران في السعودية" loading="lazy" onerror="this.style.display='none'">
+      <div class="landmark-list" id="landmarkList"></div>
+    </div>
+    <div class="landmark-detail" id="landmarkDetail" hidden>
+      <button class="close-x" onclick="document.getElementById('landmarkDetail').hidden=true">✕ إغلاق</button>
+      <h3 id="lmTitle"></h3>
+      <p id="lmBody"></p>
+      <a id="lmMap" class="btn btn-outline" target="_blank" rel="noopener">📍 افتح الموقع في خرائط Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="section" id="shop">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">🧺 متجر منتجات نجران المحلية</span>
+      <h2>من أيدي أهل نجران إلى بيتك</h2>
+      <p>عسل سدر، تمور، قهوة عربية، وحِرف يدوية من منتجين محليين. متجر تجريبي: السلة تُحفظ على جهازك فقط ولا يتم أي دفع حقيقي.</p>
+    </div>
+    <div class="cards-3" id="shopList"></div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section alt" id="community">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">👥 المجتمع — التاريخ الشفوي</span>
+      <h2>ذاكرة نجران بأصوات أهلها</h2>
+      <p>أرشيف التاريخ الشفوي: تسجيلات وقصص يرويها كبار السن عن نجران القديمة. وهذا الباب مفتوح لأهل نجران — من اليامية والمكارمة وكل عوائل الوادي: شاعرٌ يريد ديوانه هنا، وكبير سنٍّ يريد حكايته تُحفظ باسمه، وعائلة تريد تاريخها وقصصها في الموسوعة النجرانية. شارك أنت أيضاً بقصة أو تسجيل من عائلتك، وليكن اسمك جزءاً من ذاكرة نجران.</p>
+    </div>
+    <div class="cards-3" id="oralList"></div>
+    <div class="submit-card">
+      <h3>✍️ شارك بقصة من ذاكرة عائلتك</h3>
+      <form id="storyForm">
+        <label>اسمك (اختياري) <input id="stName" placeholder="مثال: أبو سالم"></label>
+        <label>عنوان القصة <input required id="stTitle" placeholder="مثال: كيف كان سوق نجران قديماً؟"></label>
+        <label>قصتك <textarea required id="stText" rows="4" placeholder="اكتب القصة هنا…"></textarea></label>
+        <button class="btn btn-primary" type="submit">أرسل القصة (حفظ محلي تجريبي)</button>
+      </form>
+      <p class="form-msg" id="stMsg"></p>
+      <div id="userStories"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTOR -->
+<section class="section investor" id="invest">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker light">💼 للمستثمرين والشركاء</span>
+      <h2>لماذا «منصة نجران» مشروع قابل للبيع والتوسّع؟</h2>
+      <p>منصة تراث رقمية واحدة، وقالب قابل للتكرار في كل مناطق المملكة.</p>
+    </div>
+    <div class="inv-grid">
+      <div class="inv-card"><h3>❗ المشكلة</h3><p>المحتوى عن تراث المناطق السعودية مبعثر، وغير موثّق رقمياً، ولا يوجد مصدر عربي واحد موثوق يجمع التراث واللهجة والشعر والجولات والمنتجات المحلية. السياح والباحثون والمدارس يبحثون ولا يجدون.</p></div>
+      <div class="inv-card"><h3>✅ الحل</h3><p>منصة واحدة تجمع: بحثاً ذكياً بمحتوى محلي، محتوى يومياً، بودكاست، موسوعة تراث، قاموس لهجة صوتي، مجلة أطفال، ديواناً شعرياً، روزنامة مهرجانات، حجوزات جولات، ومتجر منتجات محلية — مع نموذج بيانات يُبنى مرة ويُعاد استخدامه.</p></div>
+      <div class="inv-card"><h3>📈 الفرصة السوقية <span class="est">(تقديرات/أهداف — ليست أرقاماً رسمية)</span></h3><p>قطاع الثقافة والسياحة في السعودية يشهد نمواً كبيراً ضمن رؤية 2030، مع توجه حكومي واضح لدعم السياحة الداخلية والتراث. الهدف: الوصول إلى <b>100 ألف مستخدم نشط</b> خلال أول سنتين في نجران وحدها، ثم التوسع لمناطق أخرى.</p></div>
+      <div class="inv-card"><h3>💰 نموذج الإيرادات</h3><ul>
+        <li>اشتراكات Freemium: محتوى مجاني + باقة Pro (بحث ذكي متقدم، تحميل، محتوى حصري) — هدف: 19 ر.س/شهرياً</li>
+        <li>عمولة حجوزات الجولات والتجارب: 10–15%</li>
+        <li>عمولة المتجر المحلي: 8–12%</li>
+        <li>B2B: تراخيص للمدارس والجامعات والهيئات السياحية والثقافية</li>
+        <li>محتوى برعاية (Sponsored) + تذاكر فعاليات ومهرجانات</li>
+        <li>ترخيص المحتوى والأرشيف لوسائل الإعلام والمنتجين</li>
+      </ul></div>
+      <div class="inv-card"><h3>🗺️ خارطة الطريق</h3><ol>
+        <li><b>المرحلة 1 (0–6 أشهر):</b> إطلاق MVP في نجران، 500 مقال ومدخل، 50 حلقة بودكاست، شراكات مع 10 مرشدين و20 منتجاً محلياً.</li>
+        <li><b>المرحلة 2 (6–18 شهراً):</b> تطبيقات جوال، بحث AI حقيقي، متجر وحجوزات فعلية، وصول إلى 100 ألف مستخدم.</li>
+        <li><b>المرحلة 3 (18–36 شهراً):</b> التوسع White-label لمناطق أخرى (عسير، العلا، الأحساء…) بنفس القالب التقني.</li>
+      </ol></div>
+      <div class="inv-card"><h3>🚀 الفكرة القابلة للتوسع: White-label SaaS</h3><p>القالب التقني والمحتوائي نفسه يُعاد نشره لكل منطقة سعودية بعلامتها الخاصة: «منصة عسير»، «منصة العلا»… — إيراد متكرر من تراخيص المناطق، وتكلفة حدّية منخفضة لكل منطقة جديدة. هذه هي النقطة التي تجعل المشروع <b>قابلاً للبيع</b> لجهة سياحية أو ثقافية أو مستثمر.</p></div>
+    </div>
+    <div class="kpi-row">
+      <div><b>100K</b><span>مستخدم مستهدف — سنة 2</span></div>
+      <div><b>7</b><span>مصادر إيراد متنوعة</span></div>
+      <div><b>13</b><span>منطقة سعودية قابلة للتكرار</span></div>
+      <div><b>19 ر.س</b><span>سعر باقة Pro المستهدف</span></div>
+    </div>
+    <p class="est-note">جميع الأرقام في هذا القسم أهداف وتقديرات أولية لأغراض العرض الاستثماري، وليست بيانات مالية رسمية أو وعوداً بعوائد.</p>
+    <div class="cta-invest">
+      <a class="btn btn-primary" href="https://github.com/nawafsafin-bit/najran-heritage-platform" target="_blank" rel="noopener">⭐ شاهد المشروع على GitHub</a>
+      <a class="btn btn-ghost" href="#top">العودة للأعلى ↑</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><b>منصة نجران — الموسوعة النجرانية</b> — Najran Heritage Platform • نموذج أولي (MVP) لأغراض العرض والتطوير.</p>
+    <p class="muted">المحتوى المعروض محتوى توضيحي كُتب لهذا النموذج؛ الصور من ويكيميديا كومنز وUnsplash (راجع README للمصادر والتراخيص). الأرقام الاستثمارية تقديرات وليست حقائق.</p>
+    <p class="muted">صُنع بحب لنجران 🇸🇦 • 2026</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="drawer" id="cartDrawer" hidden>
+  <div class="drawer-in">
+    <div class="drawer-head"><h3>🛒 سلة التسوق</h3><button class="close-x" id="cartClose">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="drawer-foot">
+      <p>الإجمالي: <b id="cartTotal">0 ر.س</b></p>
+      <button class="btn btn-primary" id="checkoutBtn">إتمام الطلب (تجريبي)</button>
+      <p class="form-msg" id="cartMsg"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
