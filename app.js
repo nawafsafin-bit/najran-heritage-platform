@@ -7,6 +7,14 @@ function inviteVoice(){
   toast('التسجيل الصوتي بصوت أهل نجران قريباً — إن تحب تسجّل بصوتك، راسل صاحب المنصة.');
 }
 
+/* ---------- أدوات التخزين المحلي (تستخدمها لوحة الإدارة أيضاً) ---------- */
+function lsArr(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+/* دمج إضافات صاحب المنصة (من لوحة الإدارة) مع المحتوى الأساسي، وحذف ما حذفه هو. */
+function mergeAdmin(base,addKey,delKey,match){
+  const del=lsArr(delKey);
+  return base.concat(lsArr(addKey)).filter(x=>!del.includes(x[match]));
+}
+
 /* ---------- بيانات البحث ---------- */
 const INDEX=[
  {t:'قصر الإمارة في نجران',d:'قصر تاريخي من الطين في قلب مدينة نجران، من أبرز معالم العمارة النجرانية التقليدية.',tags:['عمارة','معالم','قصر الإمارة'],src:'موسوعة التراث — عمارة',k:'قصر امارة طين عمارة تاريخ'},
@@ -45,12 +53,13 @@ $('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();}
 renderChips();
 
 /* ---------- المقالات ---------- */
-const ARTICLES=[
+let ARTICLES=[
  {tag:'عمارة تراثية',title:'قصر الإمارة في نجران: طينٌ يحكي حكاية الوادي',meta:'فريق التحرير • 8 ديسمبر 2026 • 6 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg',body:['في قلب نجران يقف قصر الإمارة شاهداً على عمارة الطين النجرانية؛ جدران سميكة تحفظ برودة الصيف ودفء الشتاء، ونوافذ خشبية مزيّنة، وأبراج تراقب الوادي منذ عقود.','بُني القصر بالطين والجص والحجر المحلي، على الطراز النجراني الذي يمزج بين الحصانة والجمال: فتحات صغيرة للتهوية، وزخارف جصية بيضاء تزين الواجهات، وأسقف من جذوع النخيل.','اليوم صار القصر وجهة للزوار والباحثين، ومثالاً حياً على أن العمارة التقليدية ليست ماضياً فحسب، بل درسٌ في الاستدامة والتكيّف مع البيئة الصحراوية.','(هذا المقال أول مسودة — يُراجَع ويُوثَّق مع أهل نجران ومصادر موثوقة قبل اعتماده.)']},
  {tag:'آثار',title:'الأخدود: قرية أثرية تحكي قصة أصحاب الأخدود',meta:'فريق التحرير • 7 ديسمبر 2026 • 5 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/AlUkhdood_Village_01.jpg/1280px-AlUkhdood_Village_01.jpg',body:['جنوب نجران تقع قرية الأخدود الأثرية، موقع ارتبط بقصة أصحاب الأخدود، وتضم بقايا مبانٍ ونقوشاً تعود لقرون خلت.','المشي بين أطلالها رحلة في الزمن: حجارة مرصوصة، وأسوار، ونقوش تحكي عن حضارات مرت على هذا الوادي.','قريباً: خريطة للنقوش وروايات موثقة من الباحثين وأهل المكان.']},
  {tag:'مطبخ نجراني',title:'المرقوق والجريش: مائدة نجران في الشتاء',meta:'فريق التحرير • 6 ديسمبر 2026 • 4 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',body:['حين يبرد الجو في نجران، تشتعل مواقد المرقوق: عجين يُرقّ رقيقاً، ويُغمس في مرق اللحم والخضار حتى يتشرب النكهة.','وإلى جانبه الجريش، والقهوة العربية بالهيل في الدلة، والتمر النجراني — مائدة لا تكتمل إلا بالمجلس والضيوف.','قريباً في قسم «مطبخ نجران»: وصفات من مطابخ أهل نجران أنفسهم.']},
  {tag:'طبيعة',title:'وادي نجران: شريان الحياة الأخضر',meta:'فريق التحرير • 5 ديسمبر 2026 • 5 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/c/c6/Wadi_najran_dam.jpg',body:['يمتد وادي نجران أخضرَ بين الجبال، حاملاً مياه السد إلى النخيل والمزارع، ومقصداً للعائلات في عطلات نهاية الأسبوع.','على ضفافه تتجاور القرى القديمة والمزارع، وفي موسم الأمطار يتحول الوادي إلى مشهد لا يُنسى.','جولة «وادي نجران» في قسم الجولات تأخذك إلى أفضل نقاط المشاهدة والنزهة.']},
 ];
+ARTICLES=mergeAdmin(ARTICLES,'najran_added_articles','najran_deleted_articles','title');
 function openArticle(i){
   const a=ARTICLES[i];
   $('#readerTitle').textContent=a.title;
@@ -106,7 +115,7 @@ $$('#heritageFilters .chip-btn').forEach(b=>b.onclick=()=>{
 });
 
 /* ---------- اللهجة ---------- */
-const WORDS=[
+let WORDS=[
  {w:'أبشر',m:'حاضر، سأفعل',ex:'أبشر، بجيك الحين.'},
  {w:'مرحبا',m:'أهلاً وسهلاً (ترحيب حار)',ex:'مرحبا بك في نجران.'},
  {w:'وش علومك؟',m:'كيف حالك؟ ما أخبارك؟',ex:'وش علومك يا صاحبي؟'},
@@ -120,6 +129,7 @@ const WORDS=[
  {w:'يا هلا',m:'ترحيب: يا أهلاً',ex:'يا هلا بالضيوف.'},
  {w:'درب',m:'طريق',ex:'درب الوادي جميل.'},
 ];
+WORDS=mergeAdmin(WORDS,'najran_added_words','najran_deleted_words','w');
 function renderWords(q=''){
   const list=WORDS.filter(x=>(x.w+x.m+x.ex).includes(q));
   $('#dialectList').innerHTML=list.length?list.map(x=>`
@@ -242,11 +252,12 @@ function remindEvent(name){
 renderEvents();
 
 /* ---------- الجولات ---------- */
-const TOURS=[
+let TOURS=[
  {name:'جولة قصور الطين',img:'https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg',price:120,dur:'4 ساعات',d:'قصر الإمارة والقرى الطينية القديمة مع مرشد محلي يروي الحكايات.',group:'حتى 10 أشخاص'},
  {name:'جولة الأخدود والوادي',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/AlUkhdood_Village_01.jpg/1280px-AlUkhdood_Village_01.jpg',price:150,dur:'5 ساعات',d:'قرية الأخدود الأثرية ثم نزهة على ضفاف وادي نجران والسد.',group:'حتى 8 أشخاص'},
  {name:'تجربة الضيافة النجرانية',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',price:90,dur:'3 ساعات',d:'مجلس نجراني أصيل: قهوة عربية، تمر، مرقوق، وسوالف مع أهل الديرة.',group:'حتى 12 شخصاً'},
 ];
+TOURS=mergeAdmin(TOURS,'najran_added_tours','najran_deleted_tours','name');
 let currentTour=null;
 $('#tourList').innerHTML=TOURS.map((t,i)=>`
  <div class="card"><img src="${t.img}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'">
@@ -299,11 +310,12 @@ function showLandmark(i){
 }
 
 /* ---------- المتجر ---------- */
-const PRODUCTS=[
+let PRODUCTS=[
  {name:'عسل سدر نجراني — 500غ',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Selection_of_creamed_honey_jars_from_Europe.jpg/960px-Selection_of_creamed_honey_jars_from_Europe.jpg',price:180,old:null,d:'عسل سدر طبيعي من مناحل وادي نجران. (صورة توضيحية لعبوات عسل — السعر توضيحي يحدده المنتج.)'},
  {name:'تمر نجراني فاخر — 1كغ',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Dates_%28Dobino%29.jpg/960px-Dates_%28Dobino%29.jpg',price:65,old:null,d:'تمر بلدي من نخيل نجران، مثالي مع القهوة العربية.'},
  {name:'دلة قهوة عربية تقليدية',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',price:240,old:null,d:'دلة نحاسية تقليدية مع فناجين — رمز الضيافة النجرانية. (السعر توضيحي يحدده المنتج.)'},
 ];
+PRODUCTS=mergeAdmin(PRODUCTS,'najran_added_products','najran_deleted_products','name');
 let cart=JSON.parse(localStorage.getItem('najran_cart')||'[]');
 $('#shopList').innerHTML=PRODUCTS.map((p,i)=>`
  <div class="card"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
@@ -336,6 +348,10 @@ $('#cartClose').onclick=()=>{$('#cartDrawer').hidden=true;};
 $('#cartDrawer').addEventListener('click',e=>{if(e.target.id==='cartDrawer')e.target.hidden=true;});
 $('#checkoutBtn').onclick=()=>{
   if(!cart.length){toast('السلة فارغة');return;}
+  const total=cart.reduce((s,n)=>{const p=PRODUCTS.find(x=>x.name===n);return s+(p?p.price:0);},0);
+  const orders=lsArr('najran_orders');
+  orders.unshift({items:[...cart],total:total,date:new Date().toISOString().slice(0,10),status:'جديد'});
+  localStorage.setItem('najran_orders',JSON.stringify(orders));
   const m=$('#cartMsg'); m.textContent='تم استلام طلبك التجريبي — حُفظ على جهازك فقط، ولا يوجد أي دفع حقيقي.'; m.className='form-msg ok';
   cart=[]; localStorage.setItem('najran_cart','[]'); renderCart();
 };
@@ -381,7 +397,7 @@ const ERAS=[
  {id:'leaders',label:'رواد وقادة'},
  {id:'modern',label:'شخصيات معاصرة'},
 ];
-const PERSONS=[
+let PERSONS=[
  {era:'ancient',name:'قس بن ساعدة الإيادي',role:'حكيم وخطيب الجاهلية',initial:'ق',src:'كتب التراث — البيان والتبيين للجاحظ؛ ويكيبيديا',bio:'يُذكر في كتب التراث أنه كان أسقف نجران، وأول من خطب متكئاً على عصا، وأول من قال في خطبته «أما بعد». توفي نحو عام 600م، قبل البعثة، وبقي اسمه مضرب المثل في الحكمة والبيان عند العرب.'},
  {era:'ancient',name:'الحارث بن كعب (أريثاس)',role:'زعيم أهل نجران في القرن السادس',initial:'ح',src:'ويكيبيديا — نجران؛ قصة أصحاب الأخدود',bio:'قاد أهل نجران في القرن السادس الميلادي، وقُتل مع أهل مدينته في مذبحة الأخدود نحو عام 523م، فصار اسمه رمزاً للثبات في تاريخ نجران القديم.'},
  {era:'poets',name:'عبد يغوث بن الحارث الحارثي',role:'شاعر وفارس جاهلي',initial:'ع',src:'جريدة الرياض؛ توثيق وزارة الثقافة للمواقع المكانية للشعراء',bio:'وُلد في نجران عام 578م، من سادة قومه وشعراء الجاهلية وفرسانها، وصاحب القصيدة المشهورة التي مطلعها «ألا لا تَلوماني كفى اللومَ ما بِيا». وثّقت وزارة الثقافة موقعه في نجران ضمن المواقع المكانية للشعراء العرب.'},
@@ -391,6 +407,7 @@ const PERSONS=[
  {era:'modern',name:'علي البليهي',role:'مدافع كرة القدم',initial:'ع',src:'ويكيبيديا العربية — علي البليهي',bio:'وُلد في نجران في 21 نوفمبر 1989، مدافع الهلال والمنتخب السعودي، شارك في كأس العالم 2018 في روسيا و2022 في قطر، وسجّل هدف الفوز على الأرجنتين في مونديال قطر.'},
  {era:'modern',name:'يوسف مسرحي',role:'عدّاء',initial:'ي',src:'Pantheon — مشاهير نجران',bio:'عدّاء سعودي وُلد في نجران عام 1987، مثّل السعودية في سباقات السرعة، ومن أبرز رياضيي نجران المعاصرين.'},
 ];
+PERSONS=mergeAdmin(PERSONS,'najran_added_persons','najran_deleted_persons','name');
 function renderPeople(){
   $('#peopleList').innerHTML=ERAS.map(e=>{
     const list=PERSONS.filter(p=>p.era===e.id);
@@ -398,7 +415,7 @@ function renderPeople(){
      <article class="card person-card"><div class="card-body">
        <div class="person-head"><span class="person-initial" aria-hidden="true">${p.initial}</span>
        <div><h3>${p.name}</h3><span class="tag">${p.role}</span></div>
-       <span class="badge-verified">موثَّقة</span></div>
+       ${p.pending?'<span class="badge-pending">بانتظار التوثيق</span>':'<span class="badge-verified">موثَّقة</span>'}</div>
        <p>${p.bio}</p>
        <p class="person-src">المصدر: ${p.src}</p>
      </div></article>`).join('');

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة — منصة نجران</title>
+<meta name="description" content="لوحة إدارة منصة نجران — لصاحب المنصة فقط: الترشيحات، المحتوى، الحجوزات، الطلبات، والمشتركون.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='22' y='22' width='56' height='56' fill='%23b4552d' transform='rotate(45 50 50)'/><rect x='38' y='38' width='24' height='24' fill='%23c9a227' transform='rotate(45 50 50)'/></svg>">
+</head>
+<body class="admin-page">
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> منصة <b>نجران</b><span class="brand-sub">لوحة الإدارة • لصاحب المنصة فقط</span></a>
+    <div class="top-actions">
+      <a class="btn btn-outline btn-sm" href="index.html">عودة إلى الموقع</a>
+    </div>
+  </div>
+</header>
+
+<main class="container admin-main">
+  <!-- GATE -->
+  <section id="gate" class="admin-gate">
+    <span class="sec-kicker">لوحة الإدارة</span>
+    <h1>أهلاً بك يا صاحب المنصة</h1>
+    <p>هذه اللوحة لك وحدك: ترى فيها الترشيحات والحجوزات والطلبات والمشتركين، وتضيف المحتوى وتحذفه، وتتابع ما بقي عليك أن تملؤه بصوت أهل نجران.</p>
+    <div class="admin-note">
+      <b>ملاحظة مهمة:</b> هذه لوحة أولى محلية — الرمز وكل البيانات تُحفظ في متصفحك أنت فقط، على هذا الجهاز. من يفتح الموقع من جهاز آخر لا يرى بياناتك، ولا يستطيع الدخول. لوحة متعددة الأجهزة بحساب حقيقي تأتي في مرحلة لاحقة مع خادم.
+    </div>
+
+    <div id="setPassBox" hidden>
+      <h2>عيّن رمزك الخاص أول مرة</h2>
+      <p class="muted">اختر رمزاً من 4 أرقام أو أكثر تحفظه أنت فقط. سيُطلب منك هذا الرمز في كل مرة تفتح فيها اللوحة من هذا المتصفح.</p>
+      <form id="setPassForm">
+        <label>الرمز الجديد <input type="password" id="newPass" minlength="4" required inputmode="numeric" placeholder="مثال: 2580"></label>
+        <label>أعد كتابة الرمز <input type="password" id="newPass2" minlength="4" required inputmode="numeric" placeholder="أعد كتابة الرمز"></label>
+        <button class="btn btn-primary" type="submit">حفظ الرمز وفتح اللوحة</button>
+      </form>
+      <p class="form-msg" id="setPassMsg"></p>
+    </div>
+
+    <div id="enterPassBox" hidden>
+      <h2>أدخل رمزك لفتح اللوحة</h2>
+      <form id="enterPassForm">
+        <label>الرمز <input type="password" id="passInput" required inputmode="numeric" placeholder="اكتب رمزك"></label>
+        <button class="btn btn-primary" type="submit">فتح اللوحة</button>
+      </form>
+      <p class="form-msg" id="passMsg"></p>
+      <p class="muted">نسيت الرمز؟ <button class="link-btn" id="resetPassBtn" type="button">امسح الرمز وعيّن رمزاً جديداً</button> — هذا يمسح الرمز فقط، ولا يمسح بيانات اللوحة.</p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dash" hidden>
+    <div class="dash-head">
+      <div>
+        <span class="sec-kicker">لوحة الإدارة</span>
+        <h1>مجلس صاحب المنصة</h1>
+        <p class="muted">كل ما يصل المنصة من زوارها، في مكان واحد — وأنت تملؤها بيدك.</p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn btn-outline btn-sm" id="exportBtn">تصدير كل البيانات (JSON)</button>
+        <button class="btn btn-outline btn-sm" id="logoutBtn">قفل اللوحة</button>
+      </div>
+    </div>
+
+    <div class="admin-note">
+      <b>البيانات هنا من هذا المتصفح فقط:</b> الحجوزات والطلبات والترشيحات والقصص والمشتركون تُحفظ في جهاز الزائر نفسه (تخزين محلي)، فتصلك حين يفتحها صاحب المنصة من نفس الجهاز. في النسخة الكاملة مع خادم، تصل كل المشاركات إلى لوحتك من أي جهاز.
+    </div>
+
+    <h2>نظرة عامة</h2>
+    <div class="stat-grid" id="statGrid"></div>
+
+    <h2>ماذا تملأ بعد؟ — قائمة صاحب المنصة</h2>
+    <p class="muted">علّم على ما أنجزته؛ تُحفظ القائمة في متصفحك.</p>
+    <ul class="checklist" id="checklist"></ul>
+
+    <h2>بريد الترشيحات — شخصيات نجران</h2>
+    <p class="muted">ترشيحات وصلت من نموذج «رشّح شخصية» في الموقع. القبول ينشر الشخصية في الموقع العام بشارة «بانتظار التوثيق» حتى تُوثَّق بالكامل؛ والرفض يحذف الترشيح.</p>
+    <div id="nomInbox"></div>
+    <h3>ترشيحات قُبلت</h3>
+    <div id="approvedList"></div>
+
+    <h2>إدارة المحتوى</h2>
+    <p class="muted">أضف أو عدّل أو احذف — التغيير يظهر في الموقع العام فوراً على هذا الجهاز، ويُحفظ في متصفحك. الحذف من المحتوى الأساسي يُخفيه فقط من العرض، ولا يمسح نصه من الملفات.</p>
+
+    <div class="admin-section">
+      <h3>المقالات</h3>
+      <div id="list-articles" class="admin-list"></div>
+      <form class="admin-form" id="form-articles">
+        <h4>أضف مقالاً جديداً</h4>
+        <label>عنوان المقال <input required id="f-articles-title" placeholder="عنوان المقال"></label>
+        <label>التصنيف <input id="f-articles-tag" placeholder="مثال: عمارة تراثية"></label>
+        <label>بيانات النشر <input id="f-articles-meta" placeholder="فريق التحرير • التاريخ • مدة القراءة"></label>
+        <label>صورة (رابط) <input id="f-articles-img" placeholder="رابط صورة — اتركه فارغاً لصورة قصر الإمارة"></label>
+        <label>نص المقال (فقرة في كل سطر) <textarea id="f-articles-body" rows="4" placeholder="اكتب فقرات المقال، كل فقرة في سطر"></textarea></label>
+        <button class="btn btn-primary" type="submit">حفظ المقال</button>
+        <p class="form-msg" id="msg-articles"></p>
+      </form>
+    </div>
+
+    <div class="admin-section">
+      <h3>شخصيات نجران</h3>
+      <div id="list-persons" class="admin-list"></div>
+      <form class="admin-form" id="form-persons">
+        <h4>أضف شخصية</h4>
+        <label>اسم الشخصية <input required id="f-persons-name" placeholder="اسم الشخصية"></label>
+        <label>العصر / الفئة
+          <select id="f-persons-era">
+            <option value="ancient">من التاريخ القديم</option>
+            <option value="scholars">العلماء والمشايخ</option>
+            <option value="poets">الشعراء والأدباء</option>
+            <option value="leaders">رواد وقادة</option>
+            <option value="modern">شخصيات معاصرة</option>
+          </select>
+        </label>
+        <label>الصفة <input id="f-persons-role" placeholder="مثال: شاعر شعبي نجراني"></label>
+        <label>المصدر <input id="f-persons-src" placeholder="المصدر الذي وثّق الشخصية"></label>
+        <label>نبذة موثقة <textarea id="f-persons-bio" rows="3" placeholder="سطر أو سطران موثقان عن الشخصية"></textarea></label>
+        <button class="btn btn-primary" type="submit">حفظ الشخصية</button>
+        <p class="form-msg" id="msg-persons"></p>
+      </form>
+    </div>
+
+    <div class="admin-section">
+      <h3>كلمات اللهجة</h3>
+      <div id="list-words" class="admin-list"></div>
+      <form class="admin-form" id="form-words">
+        <h4>أضف كلمة نجرانية</h4>
+        <label>الكلمة <input required id="f-words-w" placeholder="الكلمة النجرانية"></label>
+        <label>معناها بالفصحى <input required id="f-words-m" placeholder="المعنى"></label>
+        <label>مثال في جملة <input id="f-words-ex" placeholder="مثال"></label>
+        <button class="btn btn-primary" type="submit">حفظ الكلمة</button>
+        <p class="form-msg" id="msg-words"></p>
+      </form>
+    </div>
+
+    <div class="admin-section">
+      <h3>الجولات</h3>
+      <div id="list-tours" class="admin-list"></div>
+      <form class="admin-form" id="form-tours">
+        <h4>أضف جولة</h4>
+        <label>اسم الجولة <input required id="f-tours-name" placeholder="اسم الجولة"></label>
+        <label>السعر (ر.س، يبدأ من) <input required id="f-tours-price" type="number" min="0" placeholder="120"></label>
+        <label>المدة <input id="f-tours-dur" placeholder="مثال: 4 ساعات"></label>
+        <label>المجموعة <input id="f-tours-group" placeholder="مثال: حتى 10 أشخاص"></label>
+        <label>الوصف <textarea id="f-tours-d" rows="2" placeholder="وصف الجولة"></textarea></label>
+        <button class="btn btn-primary" type="submit">حفظ الجولة</button>
+        <p class="form-msg" id="msg-tours"></p>
+      </form>
+    </div>
+
+    <div class="admin-section">
+      <h3>منتجات المتجر</h3>
+      <div id="list-products" class="admin-list"></div>
+      <form class="admin-form" id="form-products">
+        <h4>أضف منتجاً</h4>
+        <label>اسم المنتج <input required id="f-products-name" placeholder="اسم المنتج"></label>
+        <label>السعر (ر.س) <input required id="f-products-price" type="number" min="0" placeholder="65"></label>
+        <label>صورة (رابط) <input id="f-products-img" placeholder="رابط صورة — اتركه فارغاً لصورة الدلة"></label>
+        <label>الوصف <textarea id="f-products-d" rows="2" placeholder="وصف المنتج"></textarea></label>
+        <button class="btn btn-primary" type="submit">حفظ المنتج</button>
+        <p class="form-msg" id="msg-products"></p>
+      </form>
+    </div>
+
+    <h2>الحجوزات</h2>
+    <div id="bookingsBox"></div>
+
+    <h2>طلبات المتجر</h2>
+    <div id="ordersBox"></div>
+
+    <h2>مشتركو البريد اليومي</h2>
+    <div id="newsBox"></div>
+
+    <h2>قصص المجتمع</h2>
+    <div id="storiesBox"></div>
+
+    <h2>تذكيرات المهرجانات</h2>
+    <div id="remindersBox"></div>
+
+    <h2>أمثلة توضيحية — ليست بيانات حقيقية</h2>
+    <p class="muted">هذه صفوف مثال فقط لترى كيف يبدو شكل البيانات حين تصل؛ لا تُحسب في الأرقام أعلاه، ولا تُحفظ في المتصفح.</p>
+    <div class="demo-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>النوع</th><th>مثال</th><th>التفاصيل</th></tr></thead>
+        <tbody>
+          <tr><td>حجز تجريبي</td><td>جولة قصور الطين</td><td>مثال: أبو سالم — 2 ضيوف — تاريخ لاحق يحدده المرشد</td></tr>
+          <tr><td>طلب تجريبي</td><td>عسل سدر نجراني — 500غ</td><td>مثال: طلب واحد، الإجمالي 180 ر.س — لا دفع حقيقي</td></tr>
+          <tr><td>مشترك مثال</td><td>البريد اليومي</td><td>مثال: زائر اشترك ليصله مقال كل صباح</td></tr>
+          <tr><td>ترشيح مثال</td><td>شخصية نجرانية</td><td>مثال: رشّح أحدهم عالماً من أهل نجران — بانتظار التوثيق</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="admin-danger">
+      <h3>منطقة الخطر</h3>
+      <p class="muted">مسح كل بيانات اللوحة من هذا المتصفح: الترشيحات والحجوزات والطلبات والقصص والمشتركون وإضافاتك للمحتوى وقائمتك. الرمز نفسه يبقى كما هو.</p>
+      <button class="btn btn-outline" id="clearAllBtn">مسح كل بيانات اللوحة</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p><b>منصة نجران — الموسوعة النجرانية</b> — لوحة الإدارة، لصاحب المنصة فقط.</p>
+    <p class="muted"><a href="index.html">عودة إلى الموقع</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<script src="admin.js"></script>
+</body>
+</html>
