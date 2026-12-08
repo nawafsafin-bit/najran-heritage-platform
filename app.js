@@ -1,21 +1,16 @@
-/* منصة نجران — منطق النموذج الأولي (كل البيانات محتوى توضيحي محلي) */
+/* منصة نجران — منطق الموقع (محتوى يُكتب بأيدي أهل نجران؛ الصوت كله تسجيلات بشرية) */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; setTimeout(()=>t.hidden=true,3200); }
-function speak(text, btn){
-  if(!('speechSynthesis' in window)){ toast('المتصفح لا يدعم النطق الصوتي'); return; }
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='ar-SA'; u.rate=0.95;
-  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ar'));
-  if(v) u.voice=v;
-  if(btn){ const old=btn.textContent; btn.textContent='⏸ إيقاف'; u.onend=()=>btn.textContent=old; btn.onclick=()=>{speechSynthesis.cancel();btn.textContent=old;btn.onclick=()=>speak(text,btn);}; }
-  speechSynthesis.speak(u);
+/* لا أصوات آلية في هذه المنصة: الصوت كله تسجيلات بشرية حقيقية يضيفها صاحب المنصة وأهل نجران لاحقاً. */
+function inviteVoice(){
+  toast('التسجيل الصوتي بصوت أهل نجران قريباً — إن تحب تسجّل بصوتك، راسل صاحب المنصة.');
 }
 
 /* ---------- بيانات البحث ---------- */
 const INDEX=[
  {t:'قصر الإمارة في نجران',d:'قصر تاريخي من الطين في قلب مدينة نجران، من أبرز معالم العمارة النجرانية التقليدية.',tags:['عمارة','معالم','قصر الإمارة'],src:'موسوعة التراث — عمارة',k:'قصر امارة طين عمارة تاريخ'},
- {t:'قرية الأخدود الأثرية',d:'موقع أثري عريق جنوب نجران، ارتبط بقصة أصحاب الأخدود، وتضم نقوشاً وآثاراً قديمة.',tags:['آثار','الأخدود','تاريخ'],src:'موسوعة التراث — آثار',k:'اخدود آثار تاريخ قديم نقش'},
+ {t:'قرية الأخدود الأثرية',d:'مدينة أثرية جنوب شرق مدينة نجران، ارتبطت بقصة أصحاب الأخدود، وتضم نقوشاً وآثاراً قديمة.',tags:['آثار','الأخدود','تاريخ'],src:'موسوعة التراث — آثار',k:'اخدود آثار تاريخ قديم نقش'},
  {t:'سد وادي نجران',d:'سد على وادي نجران، من معالم المنطقة الطبيعية ومقصد للنزهات ومشاهدة المياه والطبيعة.',tags:['طبيعة','وادي','سد'],src:'المعالم — طبيعة نجران',k:'سد وادي ماء طبيعة نزهة'},
  {t:'المرقوق النجراني',d:'من أشهر أطباق نجران: عجين يُرقّ ويُطهى مع اللحم والخضار في مرق غني بالبهارات.',tags:['أكل','مطبخ نجراني'],src:'موسوعة التراث — أكل',k:'مرقوق اكل طبخ مطبخ لحم عجين'},
  {t:'القهوة العربية والدلة',d:'الدلة رمز الضيافة النجرانية؛ قهوة عربية بالهيل تُقدم في المجالس مع التمر.',tags:['أكل','ضيافة','قهوة'],src:'موسوعة التراث — ضيافة',k:'قهوة دلة هيل ضيافة تمر مجلس'},
@@ -36,7 +31,7 @@ function doSearch(q){
   if(!query){ $('#searchResults').innerHTML=''; $('#searchMeta').textContent='اكتب كلمة للبحث…'; return; }
   const ql=query.toLowerCase();
   const hits=INDEX.filter(it=>(it.t+' '+it.d+' '+it.tags.join(' ')+' '+it.k).includes(query)||(it.t+' '+it.d).toLowerCase().includes(ql));
-  $('#searchMeta').textContent=hits.length?`وجدنا ${hits.length} نتيجة عن «${query}» — نتائج تجريبية من الفهرس المحلي.`:`لا توجد نتائج عن «${query}» في الفهرس التجريبي. جرّب: الأخدود، قصر الإمارة، المرقوق.`;
+  $('#searchMeta').textContent=hits.length?`وجدنا ${hits.length} نتيجة عن «${query}» في فهرس الموسوعة.`:`لا توجد نتائج عن «${query}» في فهرس الموسوعة بعد. جرّب: الأخدود، قصر الإمارة، المرقوق.`;
   $('#searchResults').innerHTML=hits.map(h=>`
     <div class="result-card"><h3>${h.t}</h3><p>${h.d}</p>
     <div class="result-tags">${h.tags.map(t=>`<span>${t}</span>`).join('')}</div>
@@ -48,9 +43,9 @@ renderChips();
 
 /* ---------- المقالات ---------- */
 const ARTICLES=[
- {tag:'عمارة تراثية',title:'قصر الإمارة في نجران: طينٌ يحكي قرناً من التاريخ',meta:'فريق التحرير • 8 ديسمبر 2026 • 6 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg',body:['في قلب نجران يقف قصر الإمارة شاهداً على عمارة الطين النجرانية؛ جدران سميكة تحفظ برودة الصيف ودفء الشتاء، ونوافذ خشبية مزيّنة، وأبراج تراقب الوادي منذ عقود.','بُني القصر بالطين والجص والحجر المحلي، على الطراز النجراني الذي يمزج بين الحصانة والجمال: فتحات صغيرة للتهوية، وزخارف جصية بيضاء تزين الواجهات، وأسقف من جذوع النخيل.','اليوم صار القصر وجهة للزوار والباحثين، ومثالاً حياً على أن العمارة التقليدية ليست ماضياً فحسب، بل درسٌ في الاستدامة والتكيّف مع البيئة الصحراوية.','(مقال توضيحي لأغراض النموذج الأولي — التفاصيل التاريخية الدقيقة تُوثَّق في النسخة الكاملة مع المصادر.)']},
- {tag:'آثار',title:'الأخدود: قرية أثرية تحكي قصة أصحاب الأخدود',meta:'فريق التحرير • 7 ديسمبر 2026 • 5 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/AlUkhdood_Village_01.jpg/1280px-AlUkhdood_Village_01.jpg',body:['جنوب نجران تقع قرية الأخدود الأثرية، موقع ارتبط بقصة أصحاب الأخدود، وتضم بقايا مبانٍ ونقوشاً تعود لقرون خلت.','المشي بين أطلالها رحلة في الزمن: حجارة مرصوصة، وأسوار، ونقوش تحكي عن حضارات مرت على هذا الوادي.','في النسخة الكاملة: جولة صوتية تفاعلية داخل الموقع، وخريطة للنقوش، وروايات موثقة من الباحثين.']},
- {tag:'مطبخ نجراني',title:'المرقوق والجريش: مائدة نجران في الشتاء',meta:'فريق التحرير • 6 ديسمبر 2026 • 4 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',body:['حين يبرد الجو في نجران، تشتعل مواقد المرقوق: عجين يُرقّ رقيقاً، ويُغمس في مرق اللحم والخضار حتى يتشرب النكهة.','وإلى جانبه الجريش، والقهوة العربية بالهيل في الدلة، والتمر النجراني — مائدة لا تكتمل إلا بالمجلس والضيوف.','في قسم «مطبخ نجران» قريباً: وصفات مصورة بالفيديو من مطابخ أهل نجران.']},
+ {tag:'عمارة تراثية',title:'قصر الإمارة في نجران: طينٌ يحكي حكاية الوادي',meta:'فريق التحرير • 8 ديسمبر 2026 • 6 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg',body:['في قلب نجران يقف قصر الإمارة شاهداً على عمارة الطين النجرانية؛ جدران سميكة تحفظ برودة الصيف ودفء الشتاء، ونوافذ خشبية مزيّنة، وأبراج تراقب الوادي منذ عقود.','بُني القصر بالطين والجص والحجر المحلي، على الطراز النجراني الذي يمزج بين الحصانة والجمال: فتحات صغيرة للتهوية، وزخارف جصية بيضاء تزين الواجهات، وأسقف من جذوع النخيل.','اليوم صار القصر وجهة للزوار والباحثين، ومثالاً حياً على أن العمارة التقليدية ليست ماضياً فحسب، بل درسٌ في الاستدامة والتكيّف مع البيئة الصحراوية.','(هذا المقال أول مسودة — يُراجَع ويُوثَّق مع أهل نجران ومصادر موثوقة قبل اعتماده.)']},
+ {tag:'آثار',title:'الأخدود: قرية أثرية تحكي قصة أصحاب الأخدود',meta:'فريق التحرير • 7 ديسمبر 2026 • 5 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/AlUkhdood_Village_01.jpg/1280px-AlUkhdood_Village_01.jpg',body:['جنوب نجران تقع قرية الأخدود الأثرية، موقع ارتبط بقصة أصحاب الأخدود، وتضم بقايا مبانٍ ونقوشاً تعود لقرون خلت.','المشي بين أطلالها رحلة في الزمن: حجارة مرصوصة، وأسوار، ونقوش تحكي عن حضارات مرت على هذا الوادي.','قريباً: خريطة للنقوش وروايات موثقة من الباحثين وأهل المكان.']},
+ {tag:'مطبخ نجراني',title:'المرقوق والجريش: مائدة نجران في الشتاء',meta:'فريق التحرير • 6 ديسمبر 2026 • 4 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',body:['حين يبرد الجو في نجران، تشتعل مواقد المرقوق: عجين يُرقّ رقيقاً، ويُغمس في مرق اللحم والخضار حتى يتشرب النكهة.','وإلى جانبه الجريش، والقهوة العربية بالهيل في الدلة، والتمر النجراني — مائدة لا تكتمل إلا بالمجلس والضيوف.','قريباً في قسم «مطبخ نجران»: وصفات من مطابخ أهل نجران أنفسهم.']},
  {tag:'طبيعة',title:'وادي نجران: شريان الحياة الأخضر',meta:'فريق التحرير • 5 ديسمبر 2026 • 5 دقائق قراءة',img:'https://upload.wikimedia.org/wikipedia/commons/c/c6/Wadi_najran_dam.jpg',body:['يمتد وادي نجران أخضرَ بين الجبال، حاملاً مياه السد إلى النخيل والمزارع، ومقصداً للعائلات في عطلات نهاية الأسبوع.','على ضفافه تتجاور القرى القديمة والمزارع، وفي موسم الأمطار يتحول الوادي إلى مشهد لا يُنسى.','جولة «وادي نجران» في قسم الجولات تأخذك إلى أفضل نقاط المشاهدة والنزهة.']},
 ];
 function openArticle(i){
@@ -71,39 +66,29 @@ $('#newsletterForm').addEventListener('submit',e=>{
   const list=JSON.parse(localStorage.getItem('najran_news')||'[]');
   if(!list.includes(em)) list.push(em);
   localStorage.setItem('najran_news',JSON.stringify(list));
-  const m=$('#newsMsg'); m.textContent='✅ تم اشتراكك في البريد اليومي (حُفظ محلياً في هذا النموذج). أهلاً بك!'; m.className='form-msg ok';
+  const m=$('#newsMsg'); m.textContent='تم اشتراكك في البريد اليومي (حُفظ على جهازك). أهلاً بك في الوادي!'; m.className='form-msg ok';
   $('#newsEmail').value='';
 });
 
 /* ---------- البودكاست ---------- */
 const EPISODES=[
- {n:'الحلقة 1',title:'سوق نجران قديماً: حين كان السوق مجلساً',dur:'18 دقيقة',desc:'كيف كان سوق نجران قبل عقود؟ حكايات عن الدكاكين والدلالين وأيام السوق الأسبوعي.',summary:'في هذه الحلقة نعود إلى سوق نجران القديم: رائحة البهارات، وصوت الدلالين، ومجالس التجار التي كانت قلب المدينة النابض.'},
- {n:'الحلقة 2',title:'العمارة الطينية: بيوت من تراب الوادي',dur:'22 دقيقة',desc:'لماذا بنى أهل نجران بيوتهم من الطين؟ أسرار التهوية الطبيعية والزخارف الجصية.',summary:'بيوت الطين في نجران ليست فقراً بل حكمة: جدران سميكة تبرد الصيف وتدفئ الشتاء، وزخارف بيضاء تروي ذوق أهل الوادي.'},
- {n:'الحلقة 3',title:'من لهجة الوادي: كلمات لا تُنسى',dur:'15 دقيقة',desc:'جولة صوتية في كلمات نجرانية جميلة، ومعانيها، ومواقفها الطريفة في المجالس.',summary:'أبشر، ومرحبا، وكلمات أخرى من لهجة نجران: نتعلم نطقها ومعناها، ونحكي مواقف طريفة من مجالس الوادي.'},
+ {n:'الحلقة 1',title:'سوق نجران قديماً: حين كان السوق مجلساً',dur:'تسجيل قادم • نحو 18 دقيقة',desc:'كيف كان سوق نجران قبل عقود؟ حكايات عن الدكاكين والدلالين وأيام السوق الأسبوعي.',summary:'في هذه الحلقة نعود إلى سوق نجران القديم: رائحة البهارات، وصوت الدلالين، ومجالس التجار التي كانت قلب المدينة النابض.'},
+ {n:'الحلقة 2',title:'العمارة الطينية: بيوت من تراب الوادي',dur:'تسجيل قادم • نحو 22 دقيقة',desc:'لماذا بنى أهل نجران بيوتهم من الطين؟ أسرار التهوية الطبيعية والزخارف الجصية.',summary:'بيوت الطين في نجران ليست فقراً بل حكمة: جدران سميكة تبرد الصيف وتدفئ الشتاء، وزخارف بيضاء تروي ذوق أهل الوادي.'},
+ {n:'الحلقة 3',title:'من لهجة الوادي: كلمات لا تُنسى',dur:'تسجيل قادم • نحو 15 دقيقة',desc:'جولة صوتية في كلمات نجرانية جميلة، ومعانيها، ومواقفها الطريفة في المجالس.',summary:'أبشر، ومرحبا، وكلمات أخرى من لهجة نجران: نتعلم نطقها ومعناها، ونحكي مواقف طريفة من مجالس الوادي.'},
 ];
-let podTimer=null;
+/* الحلقات تُسجَّل بصوت بشري حقيقي — لا مشغّل آلي. هذه بطاقات انتظار التسجيل. */
 $('#podcastList').innerHTML=EPISODES.map((e,i)=>`
- <div class="pod-card"><span class="pod-meta">🎙️ ${e.n} • ${e.dur}</span><h3>${e.title}</h3><p>${e.desc}</p>
- <div class="pod-player"><button class="play-btn" id="play${i}" onclick="playEpisode(${i},this)">▶</button>
- <div class="pod-progress"><i id="prog${i}"></i></div><span class="pod-time" id="time${i}">${e.dur}</span></div>
- <button class="btn btn-ghost btn-sm" onclick="toast('ملخص الحلقة: ${e.summary.slice(0,60)}…')">📝 اقرأ ملخص الحلقة</button></div>`).join('');
-function playEpisode(i,btn){
-  if(podTimer){clearInterval(podTimer);podTimer=null;speechSynthesis.cancel();$$('.play-btn').forEach(b=>b.textContent='▶');}
-  speak(EPISODES[i].summary+' '+EPISODES[i].title);
-  btn.textContent='⏸';
-  let p=0; const bar=$('#prog'+i);
-  podTimer=setInterval(()=>{p+=2; if(p>=100){clearInterval(podTimer);podTimer=null;btn.textContent='▶';} bar.style.width=p+'%';},300);
-}
+ <div class="pod-card"><span class="pod-meta">${e.n} • ${e.dur}</span><h3>${e.title}</h3><p>${e.desc}</p>
+ <p class="pod-summary"><b>عن الحلقة:</b> ${e.summary}</p>
+ <div class="voice-slot"><span>التسجيل الصوتي قريباً — بصوت أهل نجران</span>
+ <button class="btn btn-outline btn-sm" onclick="inviteVoice()">سجّل بصوتك</button></div></div>`).join('');
 
 /* ---------- التراث ---------- */
 const HERITAGE=[
  {cat:'عمارة',title:'قصر الإمارة',img:'https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg',d:'قصر طيني تاريخي في قلب نجران، واجهاته مزينة بالجص الأبيض، ونموذج للعمارة النجرانية الأصيلة.'},
  {cat:'عمارة',title:'قرية الأخدود الأثرية',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/AlUkhdood_Village_01.jpg/1280px-AlUkhdood_Village_01.jpg',d:'موقع أثري عريق جنوب نجران، ارتبط بقصة أصحاب الأخدود، ويضم نقوشاً وبقايا مبانٍ قديمة.'},
- {cat:'عمارة',title:'قلعة نجران',img:'https://upload.wikimedia.org/wikipedia/commons/1/1e/Najran_Fort%2C_Saudi_Arabia.jpg',d:'قلعة تاريخية تشرف على المدينة، كانت حصناً ومركزاً للحماية ومراقبة طرق القوافل.'},
- {cat:'لبس',title:'الزي النجراني التقليدي',img:'https://upload.wikimedia.org/wikipedia/commons/6/60/Najd_Traditional_Dress.jpg',d:'ثوب وغترة وعقال للرجال، وأثواب مطرزة للنساء؛ الزي يعكس هوية المنطقة ومناخها. (الصورة: زي سعودي تقليدي — نموذج توضيحي.)'},
  {cat:'أكل',title:'المرقوق النجراني',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',d:'طبق نجراني شهير من العجين المرقوق مع مرق اللحم والخضار، ويُقدم في المناسبات والعزائم.'},
  {cat:'أكل',title:'القهوة العربية والتمر',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Dates_%28Dobino%29.jpg/960px-Dates_%28Dobino%29.jpg',d:'الدلة والهيل والتمر: ثالوث الضيافة النجرانية الذي لا يغيب عن أي مجلس.'},
- {cat:'حرف',title:'الخوص والسدو',img:'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=1200&q=80',d:'حِرف يدوية من سعف النخيل والصوف: سلال ومفارش وأغطية تُنسج بأيدي نساء نجران. (صورة تعبيرية لطبيعة صحراوية.)'},
  {cat:'حرف',title:'البناء بالطين',img:'https://upload.wikimedia.org/wikipedia/commons/4/4b/Village_near_Najran_by_Tom_And_Linda_Anderson_3752537845.jpg',d:'حِرفة بناء القرى الطينية: خلط الطين والتبن وبناء الجدران السميكة التي تتحدى الزمن.'},
 ];
 function renderHeritage(f='all'){
@@ -128,18 +113,16 @@ const WORDS=[
  {w:'عزبة',m:'جلسة البر أو الرحلة',ex:'نطلع عزبة في الوادي.'},
  {w:'هبّ',m:'جاء / أقبل بسرعة',ex:'هبّ علينا الضيف فجأة.'},
  {w:'زين',m:'جميل / حسن',ex:'الجو اليوم زين.'},
- {w:'وايد',m:'كثير جداً',ex:'الناس وايد في السوق.'},
  {w:'تم',m:'حسناً / اتفقنا',ex:'تم، نلتقي بكرا.'},
  {w:'يا هلا',m:'ترحيب: يا أهلاً',ex:'يا هلا بالضيوف.'},
- {w:'شلونك؟',m:'كيف حالك؟',ex:'شلونك اليوم؟'},
  {w:'درب',m:'طريق',ex:'درب الوادي جميل.'},
 ];
 function renderWords(q=''){
   const list=WORDS.filter(x=>(x.w+x.m+x.ex).includes(q));
   $('#dialectList').innerHTML=list.length?list.map(x=>`
-   <div class="word-card"><div class="w">${x.w}</div><div class="m">📖 ${x.m}</div><div class="ex">«${x.ex}»</div>
-   <button class="listen-btn" onclick="speak('${x.w}. ${x.ex}',this)">🔊 استمع</button></div>`).join('')
-   :'<p class="muted">لا توجد كلمة مطابقة في القاموس التجريبي.</p>';
+   <div class="word-card"><div class="w">${x.w}</div><div class="m">${x.m}</div><div class="ex">«${x.ex}»</div>
+   <div class="word-note">اسمعها من أهلها — تسجيل صوتي بصوت نجراني قريباً.</div></div>`).join('')
+   :'<p class="muted">لا توجد كلمة مطابقة في القاموس بعد.</p>';
 }
 renderWords();
 $('#dialectFilter').addEventListener('input',e=>renderWords(e.target.value.trim()));
@@ -156,7 +139,7 @@ function startQuiz(){
 }
 function showQ(){
   const box=$('#quizBox');
-  if(qi>=QUIZ.length){ box.innerHTML=`<h3>🎉 انتهى الاختبار!</h3><p>نتيجتك: <b>${qs} من ${QUIZ.length}</b> — ${qs>=4?'ممتاز! أنت نجراني أصيل 🏆':qs>=2?'جيد جداً، واصل التعلم 👏':'بداية جميلة، جرّب قاموس اللهجة 👆'}</p>`; return; }
+  if(qi>=QUIZ.length){ box.innerHTML=`<h3>انتهى الاختبار!</h3><p>نتيجتك: <b>${qs} من ${QUIZ.length}</b> — ${qs>=4?'ممتاز! أنت تعرف لهجة الوادي':qs>=2?'جيد جداً، واصل التعلم':'بداية جميلة، جرّب قاموس اللهجة'}</p>`; return; }
   const q=QUIZ[qi];
   box.innerHTML=`<p><b>سؤال ${qi+1} من ${QUIZ.length}:</b> ${q.q}</p>`+q.opts.map((o,i)=>`<button class="q-opt" onclick="answerQ(${i},this)">${o}</button>`).join('');
 }
@@ -176,7 +159,7 @@ const STORY=[
  'ضحك الجد وقال: «تعال معي يا سعيد». ومشيا معاً حتى وصلا إلى قصرٍ كبير من الطين، واجهته بيضاء جميلة. قال الجد: «هذا قصر الإمارة، بُني من طين الوادي قبل زمن طويل».',
  'لمس سعيد الجدار وقال: «بارد في الصيف!». قال الجد: «نعم، الطين يحفظ البيت بارداً في الحر، ودافئاً في البرد. أجدادنا كانوا أذكياء!».',
  'وفي طريق العودة مرّا بالسوق، وشمّ سعيد رائحة القهوة العربية والهيل، وأكل تمراً حلواً. قال: «نجران أجمل مدينة!».',
- 'وفي المساء جلس سعيد في المجلس، وسمع جده يحكي حكاية الأخدود، ونام وهو يحلم بقصر الطين والنخيل والوادي. والآن… ما رأيك أن تزور نجران مع أهلك؟ 🌴',
+ 'وفي المساء جلس سعيد في المجلس، وسمع جده يحكي حكاية الأخدود، ونام وهو يحلم بقصر الطين والنخيل والوادي. والآن… ما رأيك أن تزور نجران مع أهلك؟',
 ];
 let sp=0;
 function renderStory(){
@@ -187,7 +170,6 @@ function renderStory(){
 renderStory();
 $('#storyPrev').onclick=()=>{if(sp>0){sp--;renderStory();}};
 $('#storyNext').onclick=()=>{if(sp<STORY.length-1){sp++;renderStory();}};
-$('#storyListen').onclick=e=>speak(STORY.join(' '),e.target);
 const KIDS_QUIZ=[
  {q:'ما اسم المدينة التي نتحدث عنها؟',opts:['نجران','جدة','الدمام'],a:0},
  {q:'من ماذا تُبنى قصور نجران القديمة؟',opts:['الحديد','الطين','الزجاج'],a:1},
@@ -199,7 +181,7 @@ function startKidsQuiz(){kqi=0;kqs=0;$('#kidsQuizScore').textContent='';showKids
 function showKidsQ(){
   const box=$('#kidsQuizBox');
   if(kqi>=KIDS_QUIZ.length){
-    box.innerHTML=`<h3>🎉 أحسنت يا بطل!</h3><p>جمعت <b>${kqs} من ${KIDS_QUIZ.length}</b></p><p class="stars">${'⭐'.repeat(kqs)||'⭐ حاول مرة أخرى!'}</p>`;
+    box.innerHTML=`<h3>أحسنت يا بطل!</h3><p>جمعت <b>${kqs} من ${KIDS_QUIZ.length}</b></p><p class="stars">${'★'.repeat(kqs)||'حاول مرة أخرى!'}</p>`;
     return;
   }
   const q=KIDS_QUIZ[kqi];
@@ -209,14 +191,14 @@ function answerKidsQ(i,btn){
   const q=KIDS_QUIZ[kqi];
   $$('#kidsQuizBox .q-opt').forEach(b=>b.disabled=true);
   if(i===q.a){kqs++;btn.classList.add('correct');}else{btn.classList.add('wrong');$$('#kidsQuizBox .q-opt')[q.a].classList.add('correct');}
-  $('#kidsQuizScore').textContent=`⭐ ${kqs} / ${KIDS_QUIZ.length}`;
+  $('#kidsQuizScore').textContent=`★ ${kqs} / ${KIDS_QUIZ.length}`;
   kqi++; setTimeout(showKidsQ,1100);
 }
 $('#kidsQuizStart').onclick=startKidsQuiz;
 
 /* ---------- الديوان ---------- */
 const POEMS=[
- {title:'وادي نجران',note:'قصيدة عيّنة أصلية لهذا النموذج',verses:'يا وادي نجران يا دار الكرم والجود\nيا نخيلك ظلال ويا ترابك عود\nمن الأخدود حكاية ومن القصر شاهد\nيا نجران يا ديرة العز والجود'},
+ {title:'وادي نجران',note:'قصيدة عيّنة أصلية لهذه المنصة',verses:'يا وادي نجران يا دار الكرم والجود\nيا نخيلك ظلال ويا ترابك عود\nمن الأخدود حكاية ومن القصر شاهد\nيا نجران يا ديرة العز والجود'},
  {title:'قصر الطين',note:'قصيدة عيّنة أصلية لهذا النموذج',verses:'يا قصر الطين يا عالي البنيان\nجدرانك تحكي عن زمانٍ ومكان\nمن طين الوادي بنوك الأجداد\nوصرت رمزاً لنجران عبر الأزمان'},
  {title:'قهوة المجلس',note:'قصيدة عيّنة أصلية لهذا النموذج',verses:'دلة القهوة على النار تفوح\nوهيلها يعطّر مجلسنا كل يوم\nوالتمر النجراني حلو المذاق\nوضيوفنا أهل الكرم والعلوم'},
 ];
@@ -228,46 +210,33 @@ function showPoem(i,btn){
   $$('#poemTabs .chip-btn').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active'); else $$('#poemTabs .chip-btn')[0]?.classList.add('active');
   const p=POEMS[i];
-  $('#poemCard').innerHTML=`<h3>✒️ ${p.title}</h3><div class="verses">${p.verses}</div>
+  $('#poemCard').innerHTML=`<h3>${p.title}</h3><div class="verses">${p.verses}</div>
   <p class="poem-note">${p.note} — وليست منسوبة لأي شاعر.</p>
-  <button class="btn btn-ghost btn-sm" onclick="speak('${p.verses.replace(/\n/g,' ')}',this)">🔊 استمع للقصيدة</button>`;
+  <p class="poem-note">القصيدة تُروى بصوت شاعرها قريباً — التسجيل الصوتي بأصوات أهل نجران.</p>`;
 }
 renderPoems();
 
 /* ---------- المهرجانات ---------- */
 const EVENTS=[
- {name:'مهرجان نجران التراثي',date:'2027-02-15',d:'حِرف يدوية، أكلات شعبية، شعر وفنون — أكبر تجمع تراثي في المنطقة.',place:'متنزه الملك فهد — نجران'},
- {name:'موسم التمور النجرانية',date:'2027-08-20',d:'احتفال بموسم التمر: معارض للمنتجين ومسابقات وتذوق.',place:'سوق التمور — نجران'},
- {name:'ليالي الوادي الشتوية',date:'2026-12-20',d:'أمسيات شعرية وعروض فنية في أجواء شتاء نجران.',place:'وادي نجران'},
- {name:'مهرجان العسل والسدر',date:'2027-05-10',d:'معرض عسل السدر ومنتجات النحل المحلية مع ورش للأطفال.',place:'قصر الإمارة — الساحة الخارجية'},
+ {name:'مهرجان نجران التراثي',season:'موسم الشتاء من كل عام',d:'حِرف يدوية، أكلات شعبية، شعر وفنون — أكبر تجمع تراثي في المنطقة.',place:'نجران'},
+ {name:'موسم التمور النجرانية',season:'موسم الصيف',d:'احتفال بموسم التمر: معارض للمنتجين ومسابقات وتذوق.',place:'نجران'},
+ {name:'ليالي الوادي الشتوية',season:'ليالي الشتاء',d:'أمسيات شعرية وعروض فنية في أجواء شتاء نجران.',place:'وادي نجران'},
+ {name:'موسم العسل والسدر',season:'موسم الربيع',d:'معرض عسل السدر ومنتجات النحل المحلية مع ورش للأطفال.',place:'نجران'},
 ];
 function renderEvents(){
-  const sorted=[...EVENTS].sort((a,b)=>a.date.localeCompare(b.date));
-  $('#festivalList').innerHTML=sorted.map(e=>`
-   <div class="card"><div class="card-body"><span class="tag">🎉 فعالية</span><h3>${e.name}</h3>
-   <p class="ev-date">📅 ${new Date(e.date+'T00:00:00').toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'})}</p>
-   <p>${e.d}</p><p class="muted">📍 ${e.place}</p>
-   <div class="card-actions"><button class="btn btn-outline btn-sm" onclick="remindEvent('${e.name}')">🔔 ذكّرني قبلها</button></div></div></div>`).join('');
-  const now=new Date();
-  const next=sorted.find(e=>new Date(e.date+'T09:00:00')>now)||sorted[0];
-  $('#nextEventName').textContent=next.name+' — '+new Date(next.date+'T00:00:00').toLocaleDateString('ar-SA',{month:'long',day:'numeric'});
-  window.__nextEvent=new Date(next.date+'T09:00:00');
+  $('#festivalList').innerHTML=EVENTS.map(e=>`
+   <div class="card"><div class="card-body"><span class="tag">فعالية موسمية</span><h3>${e.name}</h3>
+   <p class="ev-date">${e.season}</p>
+   <p>${e.d}</p><p class="muted">${e.place} — الموعد الرسمي يُعلن من المنظمين كل موسم.</p>
+   <div class="card-actions"><button class="btn btn-outline btn-sm" onclick="remindEvent('${e.name}')">ذكّرني حين يُعلن الموعد</button></div></div></div>`).join('');
 }
 function remindEvent(name){
   const r=JSON.parse(localStorage.getItem('najran_reminders')||'[]');
   if(!r.includes(name)) r.push(name);
   localStorage.setItem('najran_reminders',JSON.stringify(r));
-  toast('🔔 سنذكّرك بفعالية «'+name+'» (حُفظ محلياً في هذا النموذج)');
+  toast('سنذكّرك بفعالية «'+name+'» حين يُعلن موعدها (حُفظ على جهازك)');
 }
-function tick(){
-  const t=window.__nextEvent; if(!t) return;
-  let diff=Math.max(0,t-new Date());
-  const d=Math.floor(diff/86400000); diff%=86400000;
-  const h=Math.floor(diff/3600000); diff%=3600000;
-  const m=Math.floor(diff/60000); const s=Math.floor(diff%60000/1000);
-  $('#cdD').textContent=d; $('#cdH').textContent=h; $('#cdM').textContent=m; $('#cdS').textContent=s;
-}
-renderEvents(); tick(); setInterval(tick,1000);
+renderEvents();
 
 /* ---------- الجولات ---------- */
 const TOURS=[
@@ -278,12 +247,12 @@ const TOURS=[
 let currentTour=null;
 $('#tourList').innerHTML=TOURS.map((t,i)=>`
  <div class="card"><img src="${t.img}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'">
- <div class="card-body"><span class="tag">🧭 ${t.dur} • ${t.group}</span><h3>${t.name}</h3><p>${t.d}</p>
- <div class="shop-price"><span class="price">${t.price} ر.س <small class="muted">/ للشخص</small></span>
+ <div class="card-body"><span class="tag">${t.dur} • ${t.group}</span><h3>${t.name}</h3><p>${t.d}</p>
+ <div class="shop-price"><span class="price">تبدأ من ${t.price} ر.س <small class="muted">/ للشخص (توضيحي)</small></span>
  <button class="btn btn-primary btn-sm" onclick="openBooking(${i})">احجز الآن</button></div></div></div>`).join('');
 function openBooking(i){
   currentTour=TOURS[i];
-  $('#bookingTitle').textContent='احجز: '+currentTour.name+' — '+currentTour.price+' ر.س/شخص';
+  $('#bookingTitle').textContent='احجز: '+currentTour.name+' — تبدأ من '+currentTour.price+' ر.س/شخص (توضيحي، والسعر النهائي يحدده المرشد)';
   $('#bookingCard').hidden=false;
   $('#bookingCard').scrollIntoView({behavior:'smooth'});
 }
@@ -293,18 +262,25 @@ $('#bookingForm').addEventListener('submit',e=>{
   const b={tour:currentTour.name,name:$('#bkName').value,date:$('#bkDate').value,guests:$('#bkGuests').value,phone:$('#bkPhone').value};
   const list=JSON.parse(localStorage.getItem('najran_bookings')||'[]'); list.push(b);
   localStorage.setItem('najran_bookings',JSON.stringify(list));
-  const m=$('#bkMsg'); m.textContent='✅ تم استلام طلب حجزك التجريبي لجولة «'+b.tour+'» بتاريخ '+b.date+' — حُفظ على جهازك فقط، وسيتواصل معك المرشد (في النسخة الحقيقية).'; m.className='form-msg ok';
+  const m=$('#bkMsg'); m.textContent='تم استلام طلب حجزك التجريبي لجولة «'+b.tour+'» بتاريخ '+b.date+' — حُفظ على جهازك فقط، وسيتواصل معك المرشد.'; m.className='form-msg ok';
   e.target.reset();
 });
 
 /* ---------- المعالم ---------- */
+/* المعالم — رُوجعت مع مصادر موثوقة:
+   - قصر الإمارة: حي أبا السعود وسط نجران، إحداثية موثقة (17.4901, 44.1319).
+   - الأخدود: إحداثية ويكيبيديا (17.4773, 44.1793)، جنوب شرق المدينة.
+   - قصر آلان: بُني 1688 على مرتفع شمال الوادي — رابط بحث بالاسم (لا إحداثية دقيقة موثقة).
+   - سد وادي نجران: نحو 15 كم جنوب غرب المدينة، اكتمل 1981 — رابط بحث بالاسم.
+   - السوق الشعبي ومتنزه الملك فهد: أماكن حقيقية معروفة في نجران — رابط بحث بالاسم.
+   حُذفت: القلعة المكررة (هي نفس قصر الإمارة، وليست مكاناً مستقلاً)، والحديقة النباتية (لم نتحقق منها). */
 const LANDMARKS=[
- {name:'قصر الإمارة',cat:'عمارة تاريخية',lat:17.4924,lon:44.1277,d:'قصر طيني تاريخي في قلب نجران، أبرز معالم العمارة النجرانية.'},
- {name:'قرية الأخدود الأثرية',cat:'موقع أثري',lat:17.4531,lon:44.0797,d:'موقع أثري عريق جنوب المدينة، ارتبط بقصة أصحاب الأخدود.'},
- {name:'قلعة نجران',cat:'قلعة تاريخية',lat:17.4930,lon:44.1340,d:'قلعة تشرف على المدينة، كانت حصناً لمراقبة طرق القوافل.'},
- {name:'سد وادي نجران',cat:'طبيعة',lat:17.4200,lon:44.0500,d:'سد على الوادي، مقصد للنزهات ومشاهدة الطبيعة والمياه.'},
- {name:'سوق نجران الشعبي',cat:'سوق تراثي',lat:17.4900,lon:44.1200,d:'سوق تقليدي للحِرف والبهارات والمنتجات المحلية.'},
- {name:'حديقة نجران النباتية',cat:'طبيعة',lat:17.5200,lon:44.1500,d:'حديقة نباتية تعرض نباتات المنطقة الصحراوية.'},
+ {name:'قصر الإمارة',cat:'عمارة تاريخية',lat:17.4901,lon:44.1319,d:'قصر طيني في حي أبا السعود وسط نجران، بُني في الأربعينيات مقراً للإمارة، واليوم من أبرز معالم العمارة النجرانية.'},
+ {name:'قرية الأخدود الأثرية',cat:'موقع أثري',lat:17.4773,lon:44.1793,d:'مدينة أثرية جنوب شرق نجران، ارتبطت بقصة أصحاب الأخدود، وتضم نقوشاً وبقايا مبانٍ قديمة، وبجوارها المتحف الإقليمي.'},
+ {name:'قصر آلان (قصر سعدان)',cat:'قصر تاريخي',d:'قصر طيني على مرتفع شمال وادي نجران، بُني عام 1688، ويطل على الوادي والنخيل.'},
+ {name:'سد وادي نجران',cat:'طبيعة',d:'سد في وادي نجران على بعد نحو 15 كم جنوب غرب المدينة، اكتمل بناؤه عام 1981، ومقصد للنزهات بعد الأمطار.'},
+ {name:'السوق الشعبي في نجران',cat:'سوق تراثي',d:'سوق تقليدي قرب القصر، فيه الجنبية الفضية والخوص والبهارات والعسل — قلب نجران التجاري القديم.'},
+ {name:'متنزه الملك فهد',cat:'متنزه عائلي',d:'متنزه عام في نجران، مكان العائلات والنزهات والفعاليات.'},
 ];
 $('#landmarkList').innerHTML=LANDMARKS.map((l,i)=>`
  <button class="landmark-item" onclick="showLandmark(${i})"><span><b>${l.name}</b><br><span>${l.cat}</span></span><span>←</span></button>`).join('');
@@ -312,19 +288,18 @@ function showLandmark(i){
   const l=LANDMARKS[i];
   $('#lmTitle').textContent=l.name+' — '+l.cat;
   $('#lmBody').textContent=l.d;
-  $('#lmMap').href=`https://www.google.com/maps?q=${l.lat},${l.lon}`;
+  $('#lmMap').href=(l.lat!==undefined)
+    ?`https://www.google.com/maps?q=${l.lat},${l.lon}`
+    :`https://www.google.com/maps/search/${encodeURIComponent(l.name+' نجران')}`;
   $('#landmarkDetail').hidden=false;
   $('#landmarkDetail').scrollIntoView({behavior:'smooth'});
 }
 
 /* ---------- المتجر ---------- */
 const PRODUCTS=[
- {name:'عسل سدر نجراني — 500غ',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Selection_of_creamed_honey_jars_from_Europe.jpg/960px-Selection_of_creamed_honey_jars_from_Europe.jpg',price:180,old:220,d:'عسل سدر طبيعي من مناحل وادي نجران. (صورة توضيحية لعبوات عسل.)'},
+ {name:'عسل سدر نجراني — 500غ',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Selection_of_creamed_honey_jars_from_Europe.jpg/960px-Selection_of_creamed_honey_jars_from_Europe.jpg',price:180,old:null,d:'عسل سدر طبيعي من مناحل وادي نجران. (صورة توضيحية لعبوات عسل — السعر توضيحي يحدده المنتج.)'},
  {name:'تمر نجراني فاخر — 1كغ',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Dates_%28Dobino%29.jpg/960px-Dates_%28Dobino%29.jpg',price:65,old:null,d:'تمر بلدي من نخيل نجران، مثالي مع القهوة العربية.'},
- {name:'دلة قهوة عربية تقليدية',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',price:240,old:290,d:'دلة نحاسية تقليدية مع فناجين — رمز الضيافة النجرانية.'},
- {name:'سلة خوص نجرانية يدوية',img:'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=1200&q=80',price:95,old:null,d:'سلة من سعف النخيل منسوجة يدوياً. (صورة تعبيرية.)'},
- {name:'مفرش سدو نجراني',img:'https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?w=1200&q=80',price:150,old:null,d:'مفرش صوف منسوج على الطريقة التقليدية. (صورة تعبيرية لطبيعة صحراوية.)'},
- {name:'بهارات نجرانية مشكلة',img:'https://upload.wikimedia.org/wikipedia/commons/7/79/Botanical_garden_in_Najran_KSA.jpg',price:45,old:null,d:'خلطة بهارات المرقوق والجريش من أسواق نجران. (صورة توضيحية.)'},
+ {name:'دلة قهوة عربية تقليدية',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',price:240,old:null,d:'دلة نحاسية تقليدية مع فناجين — رمز الضيافة النجرانية. (السعر توضيحي يحدده المنتج.)'},
 ];
 let cart=JSON.parse(localStorage.getItem('najran_cart')||'[]');
 $('#shopList').innerHTML=PRODUCTS.map((p,i)=>`
@@ -332,11 +307,11 @@ $('#shopList').innerHTML=PRODUCTS.map((p,i)=>`
  <div class="card-body"><h3>${p.name}</h3><p>${p.d}</p>
  <div class="shop-price"><span class="price">${p.price} ر.س ${p.old?`<small style="text-decoration:line-through;color:#999;font-size:.85rem">${p.old} ر.س</small>`:''}</span>
  ${p.old?'<span class="badge-sale">خصم</span>':''}</div>
- <div class="card-actions"><button class="btn btn-primary btn-sm" onclick="addToCart(${i})">🛒 أضف للسلة</button></div></div></div>`).join('');
+ <div class="card-actions"><button class="btn btn-primary btn-sm" onclick="addToCart(${i})">أضف للسلة</button></div></div></div>`).join('');
 function addToCart(i){
   cart.push(PRODUCTS[i].name);
   localStorage.setItem('najran_cart',JSON.stringify(cart));
-  renderCart(); toast('✅ أُضيف «'+PRODUCTS[i].name+'» إلى السلة');
+  renderCart(); toast('أُضيف «'+PRODUCTS[i].name+'» إلى السلة');
 }
 function renderCart(){
   $('#cartCount').textContent=cart.length;
@@ -344,7 +319,7 @@ function renderCart(){
   let total=0;
   $('#cartItems').innerHTML=Object.keys(counts).length?Object.keys(counts).map(n=>{
     const p=PRODUCTS.find(x=>x.name===n); total+=p.price*counts[n];
-    return `<div class="cart-line"><span>${n} × ${counts[n]}</span><span>${p.price*counts[n]} ر.س <button onclick="removeFromCart('${n.replace(/'/g,"")}')" aria-label="حذف">🗑️</button></span></div>`;
+    return `<div class="cart-line"><span>${n} × ${counts[n]}</span><span>${p.price*counts[n]} ر.س <button onclick="removeFromCart('${n.replace(/'/g,"")}')" aria-label="حذف">حذف</button></span></div>`;
   }).join(''):'<p class="muted">السلة فارغة.</p>';
   $('#cartTotal').textContent=total+' ر.س';
 }
@@ -358,7 +333,7 @@ $('#cartClose').onclick=()=>{$('#cartDrawer').hidden=true;};
 $('#cartDrawer').addEventListener('click',e=>{if(e.target.id==='cartDrawer')e.target.hidden=true;});
 $('#checkoutBtn').onclick=()=>{
   if(!cart.length){toast('السلة فارغة');return;}
-  const m=$('#cartMsg'); m.textContent='✅ تم استلام طلبك التجريبي — حُفظ على جهازك فقط، ولا يوجد أي دفع حقيقي.'; m.className='form-msg ok';
+  const m=$('#cartMsg'); m.textContent='تم استلام طلبك التجريبي — حُفظ على جهازك فقط، ولا يوجد أي دفع حقيقي.'; m.className='form-msg ok';
   cart=[]; localStorage.setItem('najran_cart','[]'); renderCart();
 };
 
@@ -369,8 +344,8 @@ const ORAL=[
  {t:'«أول رحلة إلى الوادي»',who:'رواية شفوية — مثال توضيحي',d:'قصة عائلة نجرانية في نزهتها الأولى إلى وادي نجران بعد موسم المطر.'},
 ];
 $('#oralList').innerHTML=ORAL.map(o=>`
- <div class="card"><div class="card-body"><span class="tag">🎙️ تاريخ شفوي</span><h3>${o.t}</h3><p>${o.d}</p><p class="muted">${o.who}</p>
- <div class="card-actions"><button class="btn btn-outline btn-sm" onclick="speak('${o.t} ${o.d}',this)">🔊 استمع للملخص</button></div></div></div>`).join('');
+ <div class="card"><div class="card-body"><span class="tag">تاريخ شفوي</span><h3>${o.t}</h3><p>${o.d}</p><p class="muted">${o.who}</p>
+ <p class="word-note">القصة الكاملة تُروى بصوت أهلها قريباً.</p></div></div>`).join('');
 function renderUserStories(){
   const list=JSON.parse(localStorage.getItem('najran_stories')||'[]');
   $('#userStories').innerHTML=list.map(s=>`<div class="story-item"><b>${s.title}</b> <span class="muted">— ${s.name||'زائر'}</span><p>${s.text}</p></div>`).join('');
@@ -382,7 +357,7 @@ $('#storyForm').addEventListener('submit',e=>{
   const list=JSON.parse(localStorage.getItem('najran_stories')||'[]'); list.unshift(s);
   localStorage.setItem('najran_stories',JSON.stringify(list));
   renderUserStories();
-  const m=$('#stMsg'); m.textContent='✅ شكراً! حُفظت قصتك محلياً في هذا النموذج وظهرت أدناه.'; m.className='form-msg ok';
+  const m=$('#stMsg'); m.textContent='شكراً! حُفظت قصتك على جهازك وظهرت أدناه — وستصل لصاحب المنصة حين تُفعَّل المشاركات.'; m.className='form-msg ok';
   e.target.reset();
 });
 

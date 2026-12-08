@@ -154,11 +154,6 @@ a{color:var(--terra)}
 .poem-card .poem-note{opacity:.8;font-size:.9rem;margin-top:14px}
 
 /* Festivals */
-.countdown-card{background:linear-gradient(135deg,#7a3b1d,#b4552d);color:#fff;border-radius:18px;padding:26px;text-align:center;margin-bottom:20px}
-.countdown-card h3{color:#ffd98a;font-size:1.5rem;margin:4px 0 14px}
-.countdown{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.countdown b{display:block;font-family:'Cairo';font-size:2.2rem;line-height:1}
-.countdown span{font-size:.85rem;opacity:.9}
 .ev-date{font-family:'Cairo';font-weight:800;color:var(--terra)}
 
 /* Tours / booking */
@@ -246,3 +241,42 @@ a{color:var(--terra)}
   .news-form{flex-direction:column}
   .news-form button{width:100%}
 }
+
+/* --- Human / tribal revision: human-made look, real warmth --- */
+.brand-mark{display:inline-block;width:14px;height:14px;background:var(--terra);transform:rotate(45deg);margin-inline-end:6px;vertical-align:-1px;box-shadow:inset 0 0 0 3px var(--sand)}
+.hero-line{font-family:'Amiri',serif;font-size:1.3rem;color:#ffd98a;margin:14px 0 0}
+.editor-note{background:#fffdf8;padding:56px 0;border-bottom:1px solid var(--line)}
+.editor-kicker{font-weight:800;color:var(--terra2);margin:0 0 10px}
+.editor-note blockquote{font-family:'Amiri',serif;font-size:clamp(1.25rem,3.5vw,1.7rem);line-height:1.9;margin:0;color:#3b2a18;border-inline-start:4px solid var(--gold);padding-inline-start:20px}
+.editor-sign{color:var(--muted);font-weight:700;margin-top:14px}
+.tribes{background:#2b2118;color:#fdf6e9}
+.tribes .sec-kicker.light{background:rgba(255,255,255,.12);color:#ffd98a;border-color:rgba(255,255,255,.25)}
+.tribes h2{color:#fff}
+.tribes-intro{font-size:1.08rem;opacity:.95}
+.tribes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+@media(max-width:800px){.tribes-grid{grid-template-columns:1fr}}
+.tribe-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:24px}
+.tribe-card h3{color:#ffd98a}
+.tribe-card p{opacity:.93}
+.tribe-mark{display:inline-block;font-family:'Amiri',serif;font-size:1.5rem;font-weight:700;color:#2b2118;background:#ffd98a;border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.majlis{margin-top:28px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.35);border-radius:18px;padding:24px}
+.majlis h3{color:#ffd98a;margin-top:0}
+.majlis-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.majlis-list li{background:rgba(0,0,0,.25);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.majlis-list a{color:#ffd98a}
+.voice-slot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed rgba(255,255,255,.5);border-radius:12px;padding:12px 14px;margin-top:6px}
+.voice-slot span{font-weight:700}
+.pod-card{background:#fdf6e9;color:#2b2118;border:1px solid var(--line)}
+.pod-card h3{color:var(--terra2)}
+.pod-card p{opacity:1}
+.pod-meta{font-size:.85rem;color:var(--muted)}
+.pod-summary{font-size:.95rem}
+.pod-card .voice-slot{border-color:var(--terra);background:#fff}
+.word-note{font-size:.85rem;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.season-note{background:var(--sand2);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:20px}
+.season-note p{margin:0;font-weight:700}
+.section.warm{background:var(--sand2)}
+/* vary section rhythm: story-led, less uniform */
+#articles .featured-article{border-top:5px solid var(--terra)}
+#poetry .poem-card{border-top:5px solid var(--gold)}
+#kids .story-card{border-top:5px solid var(--green)}
