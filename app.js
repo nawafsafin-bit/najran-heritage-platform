@@ -26,14 +26,13 @@ const INDEX=[
  {t:'مهرجان نجران التراثي',d:'مهرجان سنوي يجمع الحِرف اليدوية والأكلات الشعبية والشعر والفنون النجرانية.',tags:['مهرجانات','فعاليات'],src:'روزنامة المهرجانات',k:'مهرجان احتفال تراث فعالية'},
  {t:'ديوان نجران الشعري',d:'قصائد على الطريقة النجرانية عن الوادي والنخيل والكرم والديار — نصوص عيّنة في هذا النموذج.',tags:['شعر','ديوان'],src:'ديوان نجران الشعري',k:'شعر قصيدة ديوان وادي نخيل'},
  {t:'جولة قصور الطين',d:'جولة سياحية بمرشد محلي بين قصور الطين والقرى القديمة في نجران.',tags:['جولات','سياحة'],src:'تجربة نجران — جولات',k:'جولة سياحة قصر طين مرشد'},
- {t:'عسل السدر النجراني',d:'من منتجات نجران المحلية المشهورة: عسل سدر طبيعي من مناحل الوادي.',tags:['متجر','عسل','منتجات محلية'],src:'متجر منتجات نجران',k:'عسل سدر منتج محلي نحل'},
  {t:'بودكاست «سوالف نجران»',d:'حلقات صوتية يروي فيها كبار السن حكايات نجران القديمة، وتقاليدها وأسواقها.',tags:['بودكاست','حكايات'],src:'بودكاست نجراني',k:'بودكاست سوالف حكاية صوت حلقة'},
  {t:'قس بن ساعدة الإيادي',d:'حكيم وخطيب الجاهلية، يُذكر في كتب التراث أنه كان أسقف نجران، وأول من قال في خطبته «أما بعد».',tags:['شخصيات','تاريخ قديم','حكماء'],src:'شخصيات نجران — التاريخ القديم',k:'قس ساعدة خطيب حكيم اما بعد نجران'},
  {t:'علي البليهي',d:'مدافع كرة قدم وُلد في نجران عام 1989، لعب للهلال والمنتخب السعودي في كأس العالم 2018 و2022.',tags:['شخصيات','رياضة','معاصرون'],src:'شخصيات نجران — معاصرون',k:'علي البليهي كرة هلال منتخب مدافع'},
  {t:'شخصيات نجران',d:'أهم الشخصيات النجرانية من التاريخ القديم إلى اليوم: حكماء وشعراء وفرسان ورياضيون — ومن أراد أن يُضاف، يرشّح نفسه أو غيره.',tags:['شخصيات','قبائل','تاريخ'],src:'شخصيات نجران',k:'شخصيات نجران مشاهير اعلام قبائل يام'},
  {t:'مجلة «نجران الصغيرة»',d:'مجلة أطفال بقصص وألعاب تعرّف الصغار بتراث نجران ومعالمها ولهجتها.',tags:['أطفال','مجلة','قصص'],src:'مجلة الأطفال',k:'اطفال مجلة قصة لعبة صغار'},
 ];
-const CHIPS=['الأخدود','قصر الإمارة','المرقوق','أبشر','مهرجان','عسل','شعر','جولة'];
+const CHIPS=['الأخدود','قصر الإمارة','المرقوق','أبشر','مهرجان','شعر','جولة'];
 function renderChips(){
   $('#searchChips').innerHTML=CHIPS.map(c=>`<button class="chip-btn" onclick="doSearch('${c}')">${c}</button>`).join('');
 }
@@ -253,32 +252,16 @@ renderEvents();
 
 /* ---------- الجولات ---------- */
 let TOURS=[
- {name:'جولة قصور الطين',img:'https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg',price:120,dur:'4 ساعات',d:'قصر الإمارة والقرى الطينية القديمة مع مرشد محلي يروي الحكايات.',group:'حتى 10 أشخاص'},
- {name:'جولة الأخدود والوادي',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/AlUkhdood_Village_01.jpg/1280px-AlUkhdood_Village_01.jpg',price:150,dur:'5 ساعات',d:'قرية الأخدود الأثرية ثم نزهة على ضفاف وادي نجران والسد.',group:'حتى 8 أشخاص'},
- {name:'تجربة الضيافة النجرانية',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',price:90,dur:'3 ساعات',d:'مجلس نجراني أصيل: قهوة عربية، تمر، مرقوق، وسوالف مع أهل الديرة.',group:'حتى 12 شخصاً'},
+ {name:'جولة قصور الطين',img:'https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg',dur:'4 ساعات',d:'قصر الإمارة والقرى الطينية القديمة مع مرشد محلي يروي الحكايات.',group:'حتى 10 أشخاص'},
+ {name:'جولة الأخدود والوادي',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/AlUkhdood_Village_01.jpg/1280px-AlUkhdood_Village_01.jpg',dur:'5 ساعات',d:'قرية الأخدود الأثرية ثم نزهة على ضفاف وادي نجران والسد.',group:'حتى 8 أشخاص'},
+ {name:'تجربة الضيافة النجرانية',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',dur:'3 ساعات',d:'مجلس نجراني أصيل: قهوة عربية، تمر، مرقوق، وسوالف مع أهل الديرة.',group:'حتى 12 شخصاً'},
 ];
 TOURS=mergeAdmin(TOURS,'najran_added_tours','najran_deleted_tours','name');
-let currentTour=null;
 $('#tourList').innerHTML=TOURS.map((t,i)=>`
  <div class="card"><img src="${t.img}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'">
  <div class="card-body"><span class="tag">${t.dur} • ${t.group}</span><h3>${t.name}</h3><p>${t.d}</p>
- <div class="shop-price"><span class="price">تبدأ من ${t.price} ر.س <small class="muted">/ للشخص (توضيحي)</small></span>
- <button class="btn btn-primary btn-sm" onclick="openBooking(${i})">احجز الآن</button></div></div></div>`).join('');
-function openBooking(i){
-  currentTour=TOURS[i];
-  $('#bookingTitle').textContent='احجز: '+currentTour.name+' — تبدأ من '+currentTour.price+' ر.س/شخص (توضيحي، والسعر النهائي يحدده المرشد)';
-  $('#bookingCard').hidden=false;
-  $('#bookingCard').scrollIntoView({behavior:'smooth'});
-}
-function closeBooking(){ $('#bookingCard').hidden=true; }
-$('#bookingForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const b={tour:currentTour.name,name:$('#bkName').value,date:$('#bkDate').value,guests:$('#bkGuests').value,phone:$('#bkPhone').value};
-  const list=JSON.parse(localStorage.getItem('najran_bookings')||'[]'); list.push(b);
-  localStorage.setItem('najran_bookings',JSON.stringify(list));
-  const m=$('#bkMsg'); m.textContent='تم استلام طلب حجزك التجريبي لجولة «'+b.tour+'» بتاريخ '+b.date+' — حُفظ على جهازك فقط، وسيتواصل معك المرشد.'; m.className='form-msg ok';
-  e.target.reset();
-});
+ </div></div>`).join('');
+
 
 /* ---------- المعالم ---------- */
 /* المعالم — رُوجعت مع مصادر موثوقة:
@@ -308,53 +291,6 @@ function showLandmark(i){
   $('#landmarkDetail').hidden=false;
   $('#landmarkDetail').scrollIntoView({behavior:'smooth'});
 }
-
-/* ---------- المتجر ---------- */
-let PRODUCTS=[
- {name:'عسل سدر نجراني — 500غ',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Selection_of_creamed_honey_jars_from_Europe.jpg/960px-Selection_of_creamed_honey_jars_from_Europe.jpg',price:180,old:null,d:'عسل سدر طبيعي من مناحل وادي نجران. (صورة توضيحية لعبوات عسل — السعر توضيحي يحدده المنتج.)'},
- {name:'تمر نجراني فاخر — 1كغ',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Dates_%28Dobino%29.jpg/960px-Dates_%28Dobino%29.jpg',price:65,old:null,d:'تمر بلدي من نخيل نجران، مثالي مع القهوة العربية.'},
- {name:'دلة قهوة عربية تقليدية',img:'https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg',price:240,old:null,d:'دلة نحاسية تقليدية مع فناجين — رمز الضيافة النجرانية. (السعر توضيحي يحدده المنتج.)'},
-];
-PRODUCTS=mergeAdmin(PRODUCTS,'najran_added_products','najran_deleted_products','name');
-let cart=JSON.parse(localStorage.getItem('najran_cart')||'[]');
-$('#shopList').innerHTML=PRODUCTS.map((p,i)=>`
- <div class="card"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
- <div class="card-body"><h3>${p.name}</h3><p>${p.d}</p>
- <div class="shop-price"><span class="price">${p.price} ر.س ${p.old?`<small style="text-decoration:line-through;color:#999;font-size:.85rem">${p.old} ر.س</small>`:''}</span>
- ${p.old?'<span class="badge-sale">خصم</span>':''}</div>
- <div class="card-actions"><button class="btn btn-primary btn-sm" onclick="addToCart(${i})">أضف للسلة</button></div></div></div>`).join('');
-function addToCart(i){
-  cart.push(PRODUCTS[i].name);
-  localStorage.setItem('najran_cart',JSON.stringify(cart));
-  renderCart(); toast('أُضيف «'+PRODUCTS[i].name+'» إلى السلة');
-}
-function renderCart(){
-  $('#cartCount').textContent=cart.length;
-  const counts={}; cart.forEach(n=>counts[n]=(counts[n]||0)+1);
-  let total=0;
-  $('#cartItems').innerHTML=Object.keys(counts).length?Object.keys(counts).map(n=>{
-    const p=PRODUCTS.find(x=>x.name===n); total+=p.price*counts[n];
-    return `<div class="cart-line"><span>${n} × ${counts[n]}</span><span>${p.price*counts[n]} ر.س <button onclick="removeFromCart('${n.replace(/'/g,"")}')" aria-label="حذف">حذف</button></span></div>`;
-  }).join(''):'<p class="muted">السلة فارغة.</p>';
-  $('#cartTotal').textContent=total+' ر.س';
-}
-function removeFromCart(n){
-  const idx=cart.indexOf(n); if(idx>-1) cart.splice(idx,1);
-  localStorage.setItem('najran_cart',JSON.stringify(cart)); renderCart();
-}
-renderCart();
-$('#cartBtn').onclick=()=>{$('#cartDrawer').hidden=false;};
-$('#cartClose').onclick=()=>{$('#cartDrawer').hidden=true;};
-$('#cartDrawer').addEventListener('click',e=>{if(e.target.id==='cartDrawer')e.target.hidden=true;});
-$('#checkoutBtn').onclick=()=>{
-  if(!cart.length){toast('السلة فارغة');return;}
-  const total=cart.reduce((s,n)=>{const p=PRODUCTS.find(x=>x.name===n);return s+(p?p.price:0);},0);
-  const orders=lsArr('najran_orders');
-  orders.unshift({items:[...cart],total:total,date:new Date().toISOString().slice(0,10),status:'جديد'});
-  localStorage.setItem('najran_orders',JSON.stringify(orders));
-  const m=$('#cartMsg'); m.textContent='تم استلام طلبك التجريبي — حُفظ على جهازك فقط، ولا يوجد أي دفع حقيقي.'; m.className='form-msg ok';
-  cart=[]; localStorage.setItem('najran_cart','[]'); renderCart();
-};
 
 /* ---------- المجتمع ---------- */
 const ORAL=[

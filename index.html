@@ -27,11 +27,8 @@
       <a href="#poetry">الديوان</a>
       <a href="#festivals">المهرجانات</a>
       <a href="#tours">الجولات</a>
-      <a href="#shop">المتجر</a>
-      <a href="#invest">للمستثمرين</a>
     </nav>
     <div class="top-actions">
-      <button class="cart-btn" id="cartBtn" aria-label="سلة التسوق">السلة <span id="cartCount">0</span></button>
       <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
     </div>
   </div>
@@ -251,23 +248,9 @@
     <div class="sec-head">
       <span class="sec-kicker">تجربة نجران — جولات سياحية</span>
       <h2>عِش نجران، لا تقرأ عنها فقط</h2>
-      <p>جولات بمرشدين من أهل نجران يعرفون الديرة حجراً حجراً. الأسعار المذكورة «تبدأ من» وهي توضيحية، والسعر النهائي يحدده المرشد معك قبل الحجز. الحجز هنا تجريبي ويُحفظ على جهازك فقط — لا يتم خصم أي مبلغ ولا إرسال أي بيانات.</p>
+      <p>جولات بمرشدين من أهل نجران يعرفون الديرة حجراً حجراً. هذه بطاقات تعريفية بتجارب نجران — معلومات ثقافية فقط، بلا أسعار ولا حجز من هنا.</p>
     </div>
     <div class="cards-3" id="tourList"></div>
-    <div class="booking-card" id="bookingCard" hidden>
-      <button class="close-x" onclick="closeBooking()">✕ إغلاق</button>
-      <h3 id="bookingTitle">احجز جولتك</h3>
-      <form id="bookingForm">
-        <label>الاسم الكامل <input required id="bkName" placeholder="مثال: محمد العتيبي"></label>
-        <label>الجوال <input required id="bkPhone" type="tel" placeholder="05xxxxxxxx"></label>
-        <label>التاريخ <input required id="bkDate" type="date"></label>
-        <label>عدد الضيوف
-          <select id="bkGuests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
-        </label>
-        <button class="btn btn-primary" type="submit">تأكيد الحجز (تجريبي)</button>
-      </form>
-      <p class="form-msg" id="bkMsg"></p>
-    </div>
   </div>
 </section>
 
@@ -292,17 +275,6 @@
   </div>
 </section>
 
-<!-- SHOP -->
-<section class="section" id="shop">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">متجر منتجات نجران المحلية</span>
-      <h2>من أيدي أهل نجران إلى بيتك</h2>
-      <p>عسل سدر وتمور ودلة قهوة من منتجين محليين. الأسعار توضيحية يحددها المنتج قبل الطلب. متجر تجريبي: السلة تُحفظ على جهازك فقط ولا يتم أي دفع حقيقي.</p>
-    </div>
-    <div class="cards-3" id="shopList"></div>
-  </div>
-</section>
 
 
 <!-- TRIBES -->
@@ -412,68 +384,15 @@
   </div>
 </section>
 
-<!-- INVESTOR -->
-<section class="section investor" id="invest">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker light">للمستثمرين والشركاء</span>
-      <h2>لماذا «منصة نجران» مشروع قابل للبيع والتوسّع؟</h2>
-      <p>منصة تراث رقمية واحدة، وقالب قابل للتكرار في كل مناطق المملكة.</p>
-    </div>
-    <div class="inv-grid">
-      <div class="inv-card"><h3>المشكلة</h3><p>المحتوى عن تراث المناطق السعودية مبعثر، وغير موثّق رقمياً، ولا يوجد مصدر عربي واحد موثوق يجمع التراث واللهجة والشعر والجولات والمنتجات المحلية. السياح والباحثون والمدارس يبحثون ولا يجدون.</p></div>
-      <div class="inv-card"><h3>الحل</h3><p>منصة واحدة تجمع: بحثاً في محتوى محلي كتبه أهله، محتوى يومياً، بودكاست بأصوات حقيقية، موسوعة تراث، قاموس لهجة، مجلة أطفال، ديواناً شعرياً، روزنامة مهرجانات، حجوزات جولات، ومتجر منتجات محلية — مع نموذج يُبنى مرة ويُعاد استخدامه.</p></div>
-      <div class="inv-card"><h3>الفرصة السوقية <span class="est">(تقديرات/أهداف — ليست أرقاماً رسمية)</span></h3><p>قطاع الثقافة والسياحة في السعودية يشهد نمواً كبيراً ضمن رؤية 2030، مع توجه حكومي واضح لدعم السياحة الداخلية والتراث. الهدف: الوصول إلى <b>100 ألف مستخدم نشط</b> خلال أول سنتين في نجران وحدها، ثم التوسع لمناطق أخرى.</p></div>
-      <div class="inv-card"><h3>نموذج الإيرادات</h3><ul>
-        <li>اشتراكات: محتوى مجاني + باقة Pro (محتوى حصري، تحميل، مزايا إضافية) — هدف: 19 ر.س/شهرياً</li>
-        <li>عمولة حجوزات الجولات والتجارب: 10–15%</li>
-        <li>عمولة المتجر المحلي: 8–12%</li>
-        <li>B2B: تراخيص للمدارس والجامعات والهيئات السياحية والثقافية</li>
-        <li>محتوى برعاية (Sponsored) + تذاكر فعاليات ومهرجانات</li>
-        <li>ترخيص المحتوى والأرشيف لوسائل الإعلام والمنتجين</li>
-      </ul></div>
-      <div class="inv-card"><h3>خارطة الطريق</h3><ol>
-        <li><b>المرحلة 1 (0–6 أشهر):</b> إطلاق المنصة في نجران، وملء المحتوى مع أهل نجران: مقالات ومداخل موسوعة، وحلقات بودكاست مسجلة بأصوات حقيقية، وشراكات مع مرشدين ومنتجين محليين. (الأعداد أهداف، لا أرقام محققة.)</li>
-        <li><b>المرحلة 2 (6–18 شهراً):</b> تطبيقات جوال، فريق تحرير دائم، تسجيلات صوتية حقيقية، متجر وحجوزات فعلية، وصول إلى 100 ألف مستخدم (هدف).</li>
-        <li><b>المرحلة 3 (18–36 شهراً):</b> التوسع White-label لمناطق أخرى (عسير، العلا، الأحساء…) بنفس القالب.</li>
-      </ol></div>
-      <div class="inv-card"><h3>الفكرة القابلة للتوسع: White-label SaaS</h3><p>القالب التقني والمحتوائي نفسه يُعاد نشره لكل منطقة سعودية بعلامتها الخاصة: «منصة عسير»، «منصة العلا»… — إيراد متكرر من تراخيص المناطق، وتكلفة حدّية منخفضة لكل منطقة جديدة. هذه هي النقطة التي تجعل المشروع <b>قابلاً للبيع</b> لجهة سياحية أو ثقافية أو مستثمر.</p></div>
-    </div>
-    <div class="kpi-row">
-      <div><b>100K</b><span>مستخدم مستهدف — سنة 2</span></div>
-      <div><b>7</b><span>مصادر إيراد متنوعة</span></div>
-      <div><b>13</b><span>منطقة سعودية قابلة للتكرار</span></div>
-      <div><b>19 ر.س</b><span>سعر باقة Pro المستهدف</span></div>
-    </div>
-    <p class="est-note">جميع الأرقام في هذا القسم أهداف وتقديرات أولية لأغراض العرض الاستثماري، وليست بيانات مالية رسمية أو وعوداً بعوائد.</p>
-    <div class="cta-invest">
-      <a class="btn btn-primary" href="https://github.com/nawafsafin-bit/najran-heritage-platform" target="_blank" rel="noopener">شاهد المشروع على GitHub</a>
-      <a class="btn btn-ghost" href="#top">العودة للأعلى ↑</a>
-    </div>
-  </div>
-</section>
 
 <footer class="footer">
   <div class="container">
     <p><b>منصة نجران — الموسوعة النجرانية</b> — من أهل نجران، عن نجران، لأهل نجران.</p>
-    <p class="muted">المحتوى يُكتب الآن بأيدي أهل نجران؛ الصور من ويكيميديا كومنز (راجع README للمصادر والتراخيص). الأرقام الاستثمارية أهداف وليست حقائق، والمواعيد والأسعار تُحدَّث مع أهل المكان.</p>
+    <p class="muted">المحتوى يُكتب الآن بأيدي أهل نجران؛ الصور من ويكيميديا كومنز (راجع README للمصادر والتراخيص). الأرقام الاستثمارية أهداف وليست حقائق، والمواعيد تُحدَّث مع أهل المكان.</p>
     <p class="muted">صُنع بحب لنجران • 2026</p>
     <p class="admin-link"><a href="admin.html">لوحة الإدارة</a></p>
   </div>
 </footer>
-
-<!-- CART DRAWER -->
-<div class="drawer" id="cartDrawer" hidden>
-  <div class="drawer-in">
-    <div class="drawer-head"><h3>سلة التسوق</h3><button class="close-x" id="cartClose">✕</button></div>
-    <div id="cartItems"></div>
-    <div class="drawer-foot">
-      <p>الإجمالي: <b id="cartTotal">0 ر.س</b></p>
-      <button class="btn btn-primary" id="checkoutBtn">إتمام الطلب (تجريبي)</button>
-      <p class="form-msg" id="cartMsg"></p>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast" hidden></div>
 <script src="app.js"></script>

@@ -54,7 +54,6 @@ $('#logoutBtn').addEventListener('click',()=>{sessionSet(false);location.reload(
 
 /* ---------- المحتوى الأساسي (نسخة من بيانات الموقع العام، للعرض والإدارة) ---------- */
 const IMARAH='https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg';
-const DALLAH='https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg';
 const ERAS=[
  {id:'ancient',label:'من التاريخ القديم'},
  {id:'scholars',label:'العلماء والمشايخ'},
@@ -88,14 +87,9 @@ const BASE={
   {w:'يا هلا',m:'ترحيب: يا أهلاً'},{w:'درب',m:'طريق'},
  ],
  tours:[
-  {name:'جولة قصور الطين',price:120,dur:'4 ساعات'},
-  {name:'جولة الأخدود والوادي',price:150,dur:'5 ساعات'},
-  {name:'تجربة الضيافة النجرانية',price:90,dur:'3 ساعات'},
- ],
- products:[
-  {name:'عسل سدر نجراني — 500غ',price:180},
-  {name:'تمر نجراني فاخر — 1كغ',price:65},
-  {name:'دلة قهوة عربية تقليدية',price:240},
+  {name:'جولة قصور الطين',dur:'4 ساعات'},
+  {name:'جولة الأخدود والوادي',dur:'5 ساعات'},
+  {name:'تجربة الضيافة النجرانية',dur:'3 ساعات'},
  ],
 };
 
@@ -140,16 +134,11 @@ const SECTIONS=[
   build:()=>({w:$('#f-words-w').value.trim(),m:$('#f-words-m').value.trim(),ex:$('#f-words-ex').value.trim()||''}),
   valid:item=>!!item.w&&!!item.m,validMsg:'اكتب الكلمة ومعناها.'},
  {key:'tours',addKey:'najran_added_tours',delKey:'najran_deleted_tours',match:'name',base:BASE.tours,
-  label:x=>esc(x.name),sub:x=>esc('تبدأ من '+x.price+' ر.س — '+esc(x.dur||'')),
-  build:()=>({name:$('#f-tours-name').value.trim(),price:Number($('#f-tours-price').value)||0,
+  label:x=>esc(x.name),sub:x=>esc(x.dur||''),
+  build:()=>({name:$('#f-tours-name').value.trim(),
     dur:$('#f-tours-dur').value.trim()||'',group:$('#f-tours-group').value.trim()||'حسب الاتفاق',
     d:$('#f-tours-d').value.trim()||'',img:IMARAH}),
   valid:item=>!!item.name,validMsg:'اكتب اسم الجولة.'},
- {key:'products',addKey:'najran_added_products',delKey:'najran_deleted_products',match:'name',base:BASE.products,
-  label:x=>esc(x.name),sub:x=>esc(x.price+' ر.س'),
-  build:()=>({name:$('#f-products-name').value.trim(),price:Number($('#f-products-price').value)||0,
-    img:$('#f-products-img').value.trim()||DALLAH,old:null,d:$('#f-products-d').value.trim()||''}),
-  valid:item=>!!item.name,validMsg:'اكتب اسم المنتج.'},
 ];
 const editing={}; /* key -> matchValue being edited */
 
@@ -184,8 +173,7 @@ function fillForm(cfg,item){
     articles:()=>{$('#f-articles-title').value=item.title||'';$('#f-articles-tag').value=item.tag||'';$('#f-articles-meta').value=item.meta||'';$('#f-articles-img').value=item.img||'';$('#f-articles-body').value=(item.body||[]).join('\n');},
     persons:()=>{$('#f-persons-name').value=item.name||'';$('#f-persons-era').value=item.era||'modern';$('#f-persons-role').value=item.role||'';$('#f-persons-src').value=item.src||'';$('#f-persons-bio').value=item.bio||'';},
     words:()=>{$('#f-words-w').value=item.w||'';$('#f-words-m').value=item.m||'';$('#f-words-ex').value=item.ex||'';},
-    tours:()=>{$('#f-tours-name').value=item.name||'';$('#f-tours-price').value=item.price||'';$('#f-tours-dur').value=item.dur||'';$('#f-tours-group').value=item.group||'';$('#f-tours-d').value=item.d||'';},
-    products:()=>{$('#f-products-name').value=item.name||'';$('#f-products-price').value=item.price||'';$('#f-products-img').value=item.img||'';$('#f-products-d').value=item.d||'';},
+    tours:()=>{$('#f-tours-name').value=item.name||'';$('#f-tours-dur').value=item.dur||'';$('#f-tours-group').value=item.group||'';$('#f-tours-d').value=item.d||'';},
   };
   (map[cfg.key]||(()=>{}))();
 }
@@ -210,10 +198,8 @@ function renderStats(){
    {n:countItems(SECTIONS[1]),l:'شخصيات نجران',s:'موثقة + مضافة منك'},
    {n:read('najran_nominations',[]).length,l:'ترشيحات بانتظارك',s:'شخصيات يرشحها الناس'},
    {n:read('najran_news',[]).length,l:'مشتركو البريد اليومي',s:'بريد إلكتروني'},
-   {n:read('najran_bookings',[]).length,l:'طلبات حجز الجولات',s:'من نموذج الحجز'},
-   {n:read('najran_orders',[]).length,l:'طلبات المتجر',s:'من إتمام الطلب'},
    {n:read('najran_stories',[]).length,l:'قصص المجتمع',s:'شاركها أهل نجران'},
-   {n:countItems(SECTIONS[3])+countItems(SECTIONS[4]),l:'جولات + منتجات',s:'عروضك الحالية'},
+   {n:countItems(SECTIONS[3]),l:'جولات تعريفية',s:'بطاقات معلومات عن تجارب نجران'},
   ];
   $('#statGrid').innerHTML=s.map(x=>`
     <div class="stat-card"><b>${x.n}</b><span>${x.l}</span><small>${x.s}</small></div>`).join('');
@@ -227,8 +213,6 @@ const CHECKLIST=[
  {id:'words',t:'سجّل كلمات اللهجة (12 كلمة) بصوت نجراني'},
  {id:'scholars',t:'وثّق شخصية من فئة العلماء والمشايخ'},
  {id:'leaders',t:'وثّق شخصية من فئة رواد وقادة'},
- {id:'tourprice',t:'حدّد الأسعار النهائية للجولات مع المرشدين'},
- {id:'shopprice',t:'حدّد أسعار المنتجات النهائية مع المنتجين'},
  {id:'family',t:'أضف صفحة عائلة من عوائل الوادي'},
 ];
 function renderChecklist(){
@@ -291,20 +275,6 @@ function tableHTML(headers,rows,emptyMsg){
     rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 function renderInbox(){
-  const bookings=read('najran_bookings',[]);
-  $('#bookingsBox').innerHTML=tableHTML(['الجولة','الاسم','التاريخ','الضيوف','الجوال'],
-    bookings.map(b=>[esc(b.tour),esc(b.name),esc(b.date),esc(b.guests),esc(b.phone||'—')]),
-    'لا طلبات حجز بعد — حين يحجز زائر جولة من الموقع، يظهر طلبه هنا.')+
-    (bookings.length?'<button class="btn btn-outline btn-sm" id="clearBookings">مسح الحجوزات</button>':'');
-  const cb=$('#clearBookings'); if(cb)cb.onclick=()=>{if(confirm('مسح كل الحجوزات من هذا المتصفح؟')){store('najran_bookings',[]);renderAll();}};
-
-  const orders=read('najran_orders',[]);
-  $('#ordersBox').innerHTML=tableHTML(['الطلب','الإجمالي','التاريخ','الحالة'],
-    orders.map(o=>[esc((o.items||[]).join('، ')),esc(o.total+' ر.س'),esc(o.date||''),esc(o.status||'جديد')]),
-    'لا طلبات متجر بعد — حين يتم زائر طلباً من السلة، يظهر هنا.')+
-    (orders.length?'<button class="btn btn-outline btn-sm" id="clearOrders">مسح الطلبات</button>':'');
-  const co=$('#clearOrders'); if(co)co.onclick=()=>{if(confirm('مسح كل طلبات المتجر من هذا المتصفح؟')){store('najran_orders',[]);renderAll();}};
-
   const news=read('najran_news',[]);
   $('#newsBox').innerHTML=tableHTML(['البريد الإلكتروني'],
     news.map(e=>[esc(e)]),'لا مشتركين بعد.')+
@@ -338,7 +308,7 @@ $('#exportBtn').addEventListener('click',()=>{
   toast('تم تصدير البيانات كملف JSON.');
 });
 $('#clearAllBtn').addEventListener('click',()=>{
-  if(!confirm('سيُمسح كل شيء من اللوحة في هذا المتصفح: الترشيحات والحجوزات والطلبات والقصص والمشتركون وإضافاتك وقائمتك. متابعة؟'))return;
+  if(!confirm('سيُمسح كل شيء من اللوحة في هذا المتصفح: الترشيحات والقصص والمشتركون وإضافاتك وقائمتك. متابعة؟'))return;
   const keys=[];
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('najran_')===0&&k!==PASS_KEY)keys.push(k);}
   keys.forEach(k=>localStorage.removeItem(k));

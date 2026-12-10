@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لوحة الإدارة — منصة نجران</title>
-<meta name="description" content="لوحة إدارة منصة نجران — لصاحب المنصة فقط: الترشيحات، المحتوى، الحجوزات، الطلبات، والمشتركون.">
+<meta name="description" content="لوحة إدارة منصة نجران — لصاحب المنصة فقط: الترشيحات، المحتوى، والمشتركون.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
   <section id="gate" class="admin-gate">
     <span class="sec-kicker">لوحة الإدارة</span>
     <h1>أهلاً بك يا صاحب المنصة</h1>
-    <p>هذه اللوحة لك وحدك: ترى فيها الترشيحات والحجوزات والطلبات والمشتركين، وتضيف المحتوى وتحذفه، وتتابع ما بقي عليك أن تملؤه بصوت أهل نجران.</p>
+    <p>هذه اللوحة لك وحدك: ترى فيها الترشيحات والمشتركين والقصص، وتضيف المحتوى وتحذفه، وتتابع ما بقي عليك أن تملؤه بصوت أهل نجران.</p>
     <div class="admin-note">
       <b>ملاحظة مهمة:</b> هذه لوحة أولى محلية — الرمز وكل البيانات تُحفظ في متصفحك أنت فقط، على هذا الجهاز. من يفتح الموقع من جهاز آخر لا يرى بياناتك، ولا يستطيع الدخول. لوحة متعددة الأجهزة بحساب حقيقي تأتي في مرحلة لاحقة مع خادم.
     </div>
@@ -68,7 +68,7 @@
     </div>
 
     <div class="admin-note">
-      <b>البيانات هنا من هذا المتصفح فقط:</b> الحجوزات والطلبات والترشيحات والقصص والمشتركون تُحفظ في جهاز الزائر نفسه (تخزين محلي)، فتصلك حين يفتحها صاحب المنصة من نفس الجهاز. في النسخة الكاملة مع خادم، تصل كل المشاركات إلى لوحتك من أي جهاز.
+      <b>البيانات هنا من هذا المتصفح فقط:</b> الترشيحات والقصص والمشتركون تُحفظ في جهاز الزائر نفسه (تخزين محلي)، فتصلك حين يفتحها صاحب المنصة من نفس الجهاز. في النسخة الكاملة مع خادم، تصل كل المشاركات إلى لوحتك من أي جهاز.
     </div>
 
     <h2>نظرة عامة</h2>
@@ -144,7 +144,6 @@
       <form class="admin-form" id="form-tours">
         <h4>أضف جولة</h4>
         <label>اسم الجولة <input required id="f-tours-name" placeholder="اسم الجولة"></label>
-        <label>السعر (ر.س، يبدأ من) <input required id="f-tours-price" type="number" min="0" placeholder="120"></label>
         <label>المدة <input id="f-tours-dur" placeholder="مثال: 4 ساعات"></label>
         <label>المجموعة <input id="f-tours-group" placeholder="مثال: حتى 10 أشخاص"></label>
         <label>الوصف <textarea id="f-tours-d" rows="2" placeholder="وصف الجولة"></textarea></label>
@@ -153,25 +152,7 @@
       </form>
     </div>
 
-    <div class="admin-section">
-      <h3>منتجات المتجر</h3>
-      <div id="list-products" class="admin-list"></div>
-      <form class="admin-form" id="form-products">
-        <h4>أضف منتجاً</h4>
-        <label>اسم المنتج <input required id="f-products-name" placeholder="اسم المنتج"></label>
-        <label>السعر (ر.س) <input required id="f-products-price" type="number" min="0" placeholder="65"></label>
-        <label>صورة (رابط) <input id="f-products-img" placeholder="رابط صورة — اتركه فارغاً لصورة الدلة"></label>
-        <label>الوصف <textarea id="f-products-d" rows="2" placeholder="وصف المنتج"></textarea></label>
-        <button class="btn btn-primary" type="submit">حفظ المنتج</button>
-        <p class="form-msg" id="msg-products"></p>
-      </form>
-    </div>
 
-    <h2>الحجوزات</h2>
-    <div id="bookingsBox"></div>
-
-    <h2>طلبات المتجر</h2>
-    <div id="ordersBox"></div>
 
     <h2>مشتركو البريد اليومي</h2>
     <div id="newsBox"></div>
@@ -188,8 +169,6 @@
       <table class="admin-table">
         <thead><tr><th>النوع</th><th>مثال</th><th>التفاصيل</th></tr></thead>
         <tbody>
-          <tr><td>حجز تجريبي</td><td>جولة قصور الطين</td><td>مثال: أبو سالم — 2 ضيوف — تاريخ لاحق يحدده المرشد</td></tr>
-          <tr><td>طلب تجريبي</td><td>عسل سدر نجراني — 500غ</td><td>مثال: طلب واحد، الإجمالي 180 ر.س — لا دفع حقيقي</td></tr>
           <tr><td>مشترك مثال</td><td>البريد اليومي</td><td>مثال: زائر اشترك ليصله مقال كل صباح</td></tr>
           <tr><td>ترشيح مثال</td><td>شخصية نجرانية</td><td>مثال: رشّح أحدهم عالماً من أهل نجران — بانتظار التوثيق</td></tr>
         </tbody>
@@ -198,7 +177,7 @@
 
     <div class="admin-danger">
       <h3>منطقة الخطر</h3>
-      <p class="muted">مسح كل بيانات اللوحة من هذا المتصفح: الترشيحات والحجوزات والطلبات والقصص والمشتركون وإضافاتك للمحتوى وقائمتك. الرمز نفسه يبقى كما هو.</p>
+      <p class="muted">مسح كل بيانات اللوحة من هذا المتصفح: الترشيحات والقصص والمشتركون وإضافاتك للمحتوى وقائمتك. الرمز نفسه يبقى كما هو.</p>
       <button class="btn btn-outline" id="clearAllBtn">مسح كل بيانات اللوحة</button>
     </div>
   </section>
