@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>منصة نجران — الموسوعة النجرانية | تراث نجران، لهجة، شعر، جولات</title>
 <meta name="description" content="منصة نجران — الموسوعة النجرانية: موسوعة تراث نجران، مقالات، بودكاست بأصوات أهل نجران، قاموس لهجة، مجلة أطفال، ديوان شعري، مهرجانات وجولات سياحية. محتوى يكتبه أهل نجران.">
+<link rel="canonical" href="https://nawafsafin-bit.github.io/najran-heritage-platform/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="منصة نجران — الموسوعة النجرانية">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="منصة نجران — الموسوعة النجرانية | تراث نجران، لهجة، شعر، جولات">
+<meta property="og:description" content="منصة نجران — الموسوعة النجرانية: موسوعة تراث نجران، مقالات، بودكاست بأصوات أهل نجران، قاموس لهجة، مجلة أطفال، ديوان شعري، مهرجانات وجولات سياحية. محتوى يكتبه أهل نجران.">
+<meta property="og:url" content="https://nawafsafin-bit.github.io/najran-heritage-platform/">
+<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/1/11/Imarah_Palace.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4552d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -15,7 +25,7 @@
 <header class="topbar">
   <div class="container topbar-in">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> منصة <b>نجران</b><span class="brand-sub">الموسوعة النجرانية • من أهل نجران</span></a>
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" aria-label="أقسام المنصة">
       <a href="#search">ابحث في الموسوعة</a>
       <a href="#tribes">قبائل نجران</a>
       <a href="#people">شخصيات نجران</a>
@@ -29,7 +39,7 @@
       <a href="#tours">الجولات</a>
     </nav>
     <div class="top-actions">
-      <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-controls="nav" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
@@ -87,8 +97,8 @@
       <button class="btn btn-primary" id="searchBtn">بحث</button>
     </div>
     <div class="chips" id="searchChips"></div>
-    <div class="search-meta" id="searchMeta">جرّب كلمة من الاقتراحات أعلاه، أو اكتب أي كلمة عن نجران.</div>
-    <div class="results" id="searchResults"></div>
+    <div class="search-meta" id="searchMeta" aria-live="polite">جرّب كلمة من الاقتراحات أعلاه، أو اكتب أي كلمة عن نجران.</div>
+    <div class="results" id="searchResults" aria-live="polite"></div>
   </div>
 </section>
 
@@ -124,7 +134,7 @@
         <input type="email" id="newsEmail" placeholder="بريدك الإلكتروني" required>
         <button class="btn btn-primary" type="submit">اشترك مجاناً</button>
       </form>
-      <p class="form-msg" id="newsMsg"></p>
+      <p class="form-msg" id="newsMsg" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -355,7 +365,7 @@
         <label>وسيلة تواصل (اختياري) <input id="nomContact" type="text" placeholder="جوال أو بريد — لننبئك بنتيجة الترشيح"></label>
         <button class="btn btn-primary" type="submit">أرسل الترشيح</button>
       </form>
-      <p class="form-msg" id="nomMsg"></p>
+      <p class="form-msg" id="nomMsg" aria-live="polite"></p>
       <div id="nomList"></div>
     </div>
   </div>
@@ -379,7 +389,7 @@
         <label>قصتك <textarea required id="stText" rows="4" placeholder="اكتب القصة هنا…"></textarea></label>
         <button class="btn btn-primary" type="submit">أرسل القصة (حفظ محلي تجريبي)</button>
       </form>
-      <p class="form-msg" id="stMsg"></p>
+      <p class="form-msg" id="stMsg" aria-live="polite"></p>
       <div id="userStories"></div>
     </div>
   </div>
@@ -395,7 +405,7 @@
   </div>
 </footer>
 
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>

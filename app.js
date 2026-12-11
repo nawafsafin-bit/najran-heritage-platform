@@ -47,7 +47,7 @@ function doSearch(q){
   const query=(q??$('#searchInput').value).trim();
   if(!query){ $('#searchResults').innerHTML=''; $('#searchMeta').textContent='اكتب كلمة للبحث…'; return; }
   const ql=query.toLowerCase();
-  const hits=INDEX.filter(it=>(it.t+' '+it.d+' '+it.tags.join(' ')+' '+it.k).includes(query)||(it.t+' '+it.d).toLowerCase().includes(ql));
+  const hits=INDEX.filter(it=>((it.t+' '+it.d+' '+it.tags.join(' ')+' '+it.k).toLowerCase().includes(ql)));
   $('#searchMeta').textContent=hits.length?`وجدنا ${hits.length} نتيجة عن «${query}» في فهرس الموسوعة.`:`لا توجد نتائج عن «${query}» في فهرس الموسوعة بعد. جرّب: الأخدود، قصر الإمارة، المرضوفة.`;
   $('#searchResults').innerHTML=hits.map(h=>`
     <div class="result-card"><h3>${h.t}</h3><p>${h.d}</p>
@@ -418,5 +418,8 @@ $('#nomForm').addEventListener('submit',e=>{
 });
 
 /* ---------- القائمة ---------- */
-$('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
+$('#menuBtn').onclick=()=>{
+  const n=$('#nav'); n.classList.toggle('open');
+  $('#menuBtn').setAttribute('aria-expanded', n.classList.contains('open')?'true':'false');
+};
 $$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
